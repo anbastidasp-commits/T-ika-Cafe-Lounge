@@ -1,0 +1,351 @@
+/* ============================================================
+   EFFECTS.CSS — Café Colonial (capa de efectos cinematográficos)
+   ------------------------------------------------------------
+   Se carga SOLO en index.html. Todo va scopeado a .page-home para
+   no afectar a galería/reservas/contacto (que comparten main.css).
+
+   Reutiliza exclusivamente los tokens de variables.css (dorados,
+   granate, crema). No introduce colores nuevos de marca; los
+   destellos usan el crema/claro de la propia paleta.
+
+   Técnicas portadas desde 21st.dev (a vanilla):
+     · "Spotlight / Glow Card"  → brillo dorado que sigue el cursor
+       + borde luminoso con mask-composite (tarjetas).
+     · "Shining / Animated Shiny Text" → barrido de brillo en el
+       eyebrow del hero (background-clip:text + posición animada).
+
+   Solo se anima transform / opacity / filter (60fps). El bloque
+   final respeta prefers-reduced-motion.
+   ============================================================ */
+
+
+/* ------------------------------------------------------------
+   0. Scroll suave (solo si el usuario no pidió reducir movimiento).
+   effects.css se carga solo en la landing, así que esto no toca
+   las subpáginas.
+   ------------------------------------------------------------ */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+
+/* ============================================================
+   1. REVEAL DIRECCIONAL [data-fx] — sistema paralelo e independiente
+   del .fade-in-up/.visible existente. El JS añade .fx-in al entrar
+   en viewport. Easing cinematográfico (ease-out suave y amplio).
+   ============================================================ */
+/* Los estados OCULTOS se gatean con .fx-js (clase que un script inline
+   del <head> añade a <html>). Así, si el JS no se ejecutara, el contenido
+   permanece visible (progressive enhancement) en vez de quedar oculto. */
+.fx-js .page-home [data-fx] {
+  opacity: 0;
+  transition: opacity 820ms cubic-bezier(0.16, 0.8, 0.24, 1),
+              transform 820ms cubic-bezier(0.16, 0.8, 0.24, 1),
+              filter 820ms ease;
+  will-change: opacity, transform;
+}
+.fx-js .page-home [data-fx="up"]    { transform: translateY(46px); }
+.fx-js .page-home [data-fx="left"]  { transform: translateX(-52px); }
+.fx-js .page-home [data-fx="right"] { transform: translateX(52px); }
+.fx-js .page-home [data-fx="zoom"]  { transform: scale(0.9); }
+.fx-js .page-home [data-fx="blur"]  { filter: blur(12px); }
+
+.fx-js .page-home [data-fx].fx-in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* Línea dorada decorativa que se "dibuja" desde el centro */
+.fx-js .page-home [data-fx="line"] {
+  opacity: 1;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 720ms cubic-bezier(0.16, 0.8, 0.24, 1);
+}
+.fx-js .page-home [data-fx="line"].fx-in { transform: scaleX(1); }
+
+
+/* ============================================================
+   2. HERO CINEMATOGRÁFICO
+   ============================================================ */
+
+/* 2a. Parallax + overscan del video de fondo. El overscan (scale)
+   garantiza que el desplazamiento vertical nunca revele bordes.
+   El JS publica --hero-sy (px) según el scroll. */
+.page-home .hero__video {
+  transform: scale(1.22) translate3d(0, var(--hero-sy, 0px), 0);
+  will-change: transform;
+}
+
+/* 2b. Overlay cinematográfico: sobre el color animado existente,
+   superponemos el degradado-viñeta del token (oscuro arriba/abajo,
+   más claro al centro) para dar profundidad de película. */
+.page-home .hero__overlay {
+  background-image: var(--gradient-overlay);
+}
+
+/* 2c. Luz radial cálida detrás del contenido (z-index:-1 → queda
+   por delante del overlay/video pero por DETRÁS del texto). Pulso
+   muy lento y sutil. */
+.page-home .hero__content::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  width: min(120vw, 1100px);
+  height: min(120vw, 1100px);
+  transform: translate(-50%, -50%);
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(184, 134, 11, 0.20) 0%,
+    rgba(184, 132, 44, 0.10) 32%,
+    transparent 62%
+  );
+  filter: blur(8px);
+  animation: fx-hero-glow 9s ease-in-out infinite;
+}
+@keyframes fx-hero-glow {
+  0%, 100% { opacity: 0.75; transform: translate(-50%, -50%) scale(1); }
+  50%      { opacity: 1;    transform: translate(-50%, -50%) scale(1.08); }
+}
+
+/* 2d. Eyebrow con barrido de brillo dorado (port de "Shining Text").
+   Mantiene la tipografía Great Vibes; solo cambia el relleno a un
+   degradado dorado→claro→dorado cuya posición se anima. */
+.page-home .hero__eyebrow {
+  background-image: linear-gradient(
+    110deg,
+    var(--color-warm) 0%,
+    var(--color-warm) 38%,
+    var(--color-text-light) 50%,
+    var(--color-warm) 62%,
+    var(--color-warm) 100%
+  );
+  background-size: 220% 100%;
+  background-position: 120% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: fx-shine 6.5s ease-in-out infinite;
+}
+@keyframes fx-shine {
+  0%   { background-position: 120% 0; }
+  60%  { background-position: -120% 0; }
+  100% { background-position: -120% 0; }
+}
+
+/* 2e. Enfoque cinematográfico: el título y el párrafo entran con un
+   leve desenfoque que se resuelve (sumado al fade-in-up existente).
+   Conserva los transition-delay definidos en main.css. */
+.page-home .hero__title {
+  transition: opacity 1000ms ease, transform 1000ms ease, filter 1000ms ease;
+  filter: blur(10px);
+}
+.page-home .hero__content.is-visible .hero__title { filter: blur(0); }
+
+.page-home .hero__text {
+  transition: opacity 1000ms ease, transform 1000ms ease, filter 1000ms ease;
+  filter: blur(6px);
+}
+.page-home .hero__content.is-visible .hero__text { filter: blur(0); }
+
+
+/* ============================================================
+   3. SHEEN EN BOTONES GLASS — destello diagonal que recorre el
+   botón en hover (port de la idea de "shimmer overlay"). Usa
+   ::after para no tocar las sombras-glass (que viven en box-shadow).
+   ============================================================ */
+.page-home .btn,
+.page-home .hero__cta,
+.page-home .navbar__cta {
+  overflow: hidden; /* recorta el destello a la pastilla */
+}
+
+.page-home .btn::after,
+.page-home .hero__cta::after,
+.page-home .navbar__cta::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 55%;
+  height: 100%;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(245, 240, 232, 0.55) 50%,
+    transparent 100%
+  );
+  transform: translateX(-200%) skewX(-18deg);
+  opacity: 0;
+}
+.page-home .btn:hover::after,
+.page-home .hero__cta:hover::after,
+.page-home .navbar__cta:hover::after,
+.page-home .btn:focus-visible::after,
+.page-home .hero__cta:focus-visible::after,
+.page-home .navbar__cta:focus-visible::after {
+  opacity: 1;
+  transform: translateX(320%) skewX(-18deg);
+  transition: transform 800ms ease, opacity 800ms ease;
+}
+
+
+/* ============================================================
+   4. TARJETAS: TILT 3D + SPOTLIGHT + BORDE LUMINOSO
+   (port de "Spotlight / Glow Card" de 21st.dev a vanilla)
+   El JS publica --mx / --my (posición del cursor) y, en [data-tilt],
+   aplica rotateX/rotateY inline. Aquí están los brillos.
+   ============================================================ */
+
+/* Base para tarjetas con tilt: position:relative para anclar los
+   pseudo-brillos (las tarjetas de main.css son static). Transform con
+   transición corta (respuesta inmediata + reset suave) y se conserva
+   el fundido de opacidad del reveal (opacity 700ms). */
+.page-home [data-tilt] {
+  position: relative;
+  transition: transform 160ms ease,
+              opacity 700ms ease,
+              box-shadow 320ms ease,
+              border-color 320ms ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.page-home [data-tilt]:hover,
+.page-home [data-glow]:hover {
+  border-color: var(--border-gold-hover);
+  box-shadow: 0 22px 48px -18px rgba(0, 0, 0, 0.6),
+              0 0 26px -6px rgba(184, 134, 11, 0.35);
+}
+
+/* En tarjetas de TEXTO (data-tilt) el contenido va por encima del
+   relleno spotlight para no perder legibilidad. En los tiles con
+   IMAGEN (data-glow) no se eleva el contenido: los brillos van encima
+   de la foto (ver overrides de z-index más abajo). */
+.page-home [data-tilt] > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* 4a. Relleno spotlight (brillo dorado radial que sigue el cursor) */
+.page-home [data-tilt]::before,
+.page-home [data-glow]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--mx, 50%) var(--my, 50%),
+    rgba(184, 134, 11, 0.20),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 320ms ease;
+}
+.page-home [data-tilt]:hover::before,
+.page-home [data-glow]:hover::before { opacity: 1; }
+
+/* 4b. Borde luminoso (gradiente recortado al contorno con mask) */
+.page-home [data-tilt]::after,
+.page-home [data-glow]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--mx, 50%) var(--my, 50%),
+    rgba(184, 134, 11, 0.95),
+    rgba(184, 132, 44, 0.18) 45%,
+    transparent 70%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 320ms ease;
+}
+.page-home [data-tilt]:hover::after,
+.page-home [data-glow]:hover::after { opacity: 1; }
+
+/* Tiles con imagen: los brillos se elevan POR ENCIMA de la foto
+   (que llena el tile), si no quedarían tapados. */
+.page-home [data-glow]::before { z-index: 1; }
+.page-home [data-glow]::after  { z-index: 2; }
+
+
+/* ============================================================
+   5. IMAGEN "NUESTRA HISTORIA" (#about) — marco dorado + zoom suave
+   El wrapper ya recorta con border-radius + overflow:hidden (main.css);
+   aquí se enmarca con el dorado del sitio y se anima con un zoom lento
+   al pasar el cursor (mismo lenguaje que momentos/galería).
+   ============================================================ */
+.page-home .about__image-wrapper {
+  border: 1px solid var(--border-gold);
+  box-shadow: 0 26px 60px -28px rgba(0, 0, 0, 0.75);
+  transition: border-color 350ms ease, box-shadow 350ms ease;
+}
+.page-home .about__image-wrapper:hover {
+  border-color: var(--border-gold-hover);
+  box-shadow: 0 30px 70px -26px rgba(0, 0, 0, 0.8),
+              0 0 30px -8px rgba(184, 134, 11, 0.30);
+}
+.page-home .about__image {
+  transition: transform 900ms cubic-bezier(0.16, 0.8, 0.24, 1);
+  will-change: transform;
+}
+.page-home .about__image-wrapper:hover .about__image {
+  transform: scale(1.06);
+}
+
+
+/* ============================================================
+   6. ACCESIBILIDAD — respetar "reducir movimiento"
+   Desactiva parallax, brillos animados, desenfoques de entrada,
+   sheen y tilt; deja todo visible y estable.
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .page-home [data-fx] {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  .page-home .hero__video { transform: scale(1.05) !important; }
+
+  .page-home .hero__content::before { animation: none !important; }
+
+  .page-home .hero__eyebrow {
+    animation: none !important;
+    background-image: none !important;
+    -webkit-text-fill-color: var(--color-accent) !important;
+    color: var(--color-accent) !important;
+  }
+
+  .page-home .hero__title,
+  .page-home .hero__text { filter: none !important; }
+
+  .page-home .btn::after,
+  .page-home .hero__cta::after,
+  .page-home .navbar__cta::after { display: none !important; }
+
+  .page-home [data-tilt],
+  .page-home [data-glow] { transform: none !important; }
+
+  .page-home .about__image {
+    transition: none !important;
+    transform: none !important;
+  }
+}

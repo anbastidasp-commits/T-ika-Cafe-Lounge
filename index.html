@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Historial Webs Gastronomía</title>
+<style>
+:root{
+  --bg:#f5f2ed;--card:#ffffff;--ink:#1d1a16;--muted:#6f675d;--line:#e4ddd2;
+  --accent:#b4532a;--ok:#2f7d4f;--warn:#b7791f;--bad:#b23b3b;--chip:#f0ebe3;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#141210;--card:#1d1a17;--ink:#f1ece4;--muted:#a69d91;--line:#2f2a25;
+  --accent:#e0855a;--ok:#5fbf86;--warn:#e0b05a;--bad:#e06d6d;--chip:#28241f;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{max-width:1240px;margin:0 auto;padding:40px 20px 8px}
+h1{font-size:28px;margin:0 0 6px;letter-spacing:-.01em}
+header p{margin:0;color:var(--muted);max-width:760px}
+.bar{max-width:1240px;margin:18px auto 0;padding:0 20px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar input{flex:1 1 220px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+.bar button{padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main{max-width:1240px;margin:0 auto;padding:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:20px}
+@media (max-width:420px){main{grid-template-columns:1fr;padding:16px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--chip);border-bottom:1px solid var(--line)}
+.thumb a{position:absolute;inset:0}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .3s}
+.thumb a:hover img{transform:scale(1.03)}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+h2{font-size:18px;margin:0}
+.meta{color:var(--muted);font-size:13px}
+.status{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap;border:1px solid currentColor}
+.s-ok{color:var(--ok)}.s-warn{color:var(--warn)}.s-bad{color:var(--bad)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;background:var(--chip);padding:2px 8px;border-radius:6px;color:var(--muted)}
+details{border-top:1px solid var(--line);padding-top:8px}
+summary{cursor:pointer;font-weight:600;font-size:13px}
+ul{margin:6px 0 0;padding-left:18px;font-size:13.5px}
+li{margin:3px 0}
+code{font:12.5px ui-monospace,Consolas,monospace;background:var(--chip);padding:1px 5px;border-radius:4px;word-break:break-all}
+.actions{display:flex;gap:8px;margin-top:auto;padding-top:6px}
+.actions a{flex:1;text-align:center;padding:9px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px;border:1px solid var(--line);color:var(--ink)}
+.actions a.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+footer{max-width:1240px;margin:0 auto;padding:10px 20px 40px;color:var(--muted);font-size:13px}
+.legend{display:flex;gap:14px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header>
+  <h1>Historial de webs — Restaurantes, cafeterías y pizzerías</h1>
+  <p>13 sitios exportados como HTML estático. Cada tarjeta resume qué falta antes de desplegar y dónde editar cuando el cliente pida cambios. Revisión: 2 dic 2026.</p>
+</header>
+
+<div class="bar">
+  <input id="q" type="search" placeholder="Buscar por nombre, ciudad, tipo…" aria-label="Buscar">
+  <button data-f="all" aria-pressed="true">Todos</button>
+  <button data-f="ok">Casi listo</button>
+  <button data-f="warn">Faltan datos</button>
+  <button data-f="bad">Borrador / demo</button>
+</div>
+
+<main id="grid"></main>
+
+<footer>
+  <div class="legend">
+    <span><b class="s-ok">●</b> Casi listo: datos reales, quedan detalles</span>
+    <span><b class="s-warn">●</b> Faltan datos del cliente (WhatsApp, redes, dirección…)</span>
+    <span><b class="s-bad">●</b> Borrador, demo o versión antigua</span>
+  </div>
+  <p>Pendientes comunes en los proyectos Next.js: favicon por defecto de Next (salvo Ildaura, La Petite y Leodric), SVG de plantilla en <code>public/</code> (next.svg, vercel.svg…), ninguna imagen Open Graph para compartir en WhatsApp/redes, enlaces legales con <code>#</code>, fotos de banco (Wikimedia/Unsplash) en lugar de fotos propias del local.</p>
+  <p>Regenerar tras editar un proyecto: <code>node _tools/build-all.mjs &lt;carpeta&gt;</code> y luego la foto de portada con <code>node _tools/make-thumbs.mjs &lt;carpeta&gt;</code> (con el servidor encendido). Ver <code>LEEME.txt</code>.</p>
+</footer>
+
+<script>
+const S = {ok:"Casi listo", warn:"Faltan datos", bad:"Borrador"};
+const sites = [
+{
+  slug:"tika-lounge", name:"T'ika Café Lounge", type:"Café lounge · coctelería", city:"Huancayo (Parque Túpac Amaru)",
+  status:"warn", stack:["HTML/CSS/JS","GSAP","Lenis"], pages:["Inicio"],
+  src:"E:\CLAUDE\tika-lounge",
+  contact:"Tel/WhatsApp 999 997 950, Av. República del Uruguay 777, tikacafelounge@gmail.com, IG/FB reales. Horario 11:00-00:00 (Google).",
+  todo:[
+    "Carta y precios son referenciales: pedir carta real (js/main.js, objeto CARTA)",
+    "Fotos de banco (Unsplash): reemplazar por fotos reales del local",
+    "Confirmar días de música en vivo y si sirven desayunos antes de las 11:00",
+    "Cócteles/precios de la sección La barra y calculadora (S/ 40-60 por persona)",
+    "Sin imagen OG propia; logo recreado en SVG (pedir logo vectorial)"
+  ],
+  edit:["index.html (textos y secciones)","js/main.js (carta, horarios, WhatsApp)","css/styles.css (estilos)"]
+},
+{
+  slug:"coqui-cafe", name:"Coqui Café", type:"Cafetería de especialidad", city:"Huancayo",
+  status:"ok", stack:["Next.js 16","GSAP","Motion"], pages:["Inicio","/carta"],
+  src:"E:\\CLAUDE\\coqui-cafe",
+  contact:"WhatsApp 954 481 398 (Centro) y 976 222 482 (Mall Plaza), email e IG/FB reales.",
+  todo:[
+    "Logos de partners son placeholder (content.ts:673-678)",
+    "Firma de la cita: confirmar nombre/rol real (content.ts:654)",
+    "Horario inconsistente: barra dice 7:15-22:00 vs 9:00-22:00 Mall Plaza",
+    "Facturación electrónica y Privacidad con href=\"#\"",
+    "Favicon por defecto, sin imagen OG; fotos de demo (Wikimedia)"
+  ],
+  edit:["src/lib/content.ts (todo el contenido)","src/app/layout.tsx (SEO)","src/components/sections/"]
+},
+{
+  slug:"don-pietro-pizzeria", name:"Don Pietro Pizzería", type:"Pizzería", city:"Huancayo (El Tambo)",
+  status:"warn", stack:["Next.js 16","GSAP","Motion"], pages:["Inicio"],
+  src:"E:\\CLAUDE\\don-pietro-pizzeria",
+  contact:"Tel. 064-597112, Mcal. Gamarra 195 reales. WhatsApp = 51999999999 (placeholder).",
+  todo:[
+    "WhatsApp real (content.ts:22) — hoy 51999999999",
+    "Facebook apunta a facebook.com genérico",
+    "TODO: cifras de stats (l.129), reseñas (l.311), blog con href=\"#\" (l.390-404)",
+    "README pide site.menuPdf (carta PDF) y no existe aún",
+    "Usar public/images/logo.png como favicon; precios representativos",
+    "Rotar la GEMINI_API_KEY (indicado en README)"
+  ],
+  edit:["src/lib/content.ts","src/app/layout.tsx","public/images/ (nombres fijos)"]
+},
+{
+  slug:"fontana-lounge", name:"Fontana Lounge Bar & Grill", type:"Restaurante · bar · parrilla", city:"Huancayo (El Tambo)",
+  status:"ok", stack:["Next.js 16","GSAP","Motion"], pages:["Inicio","/carta"],
+  src:"E:\\CLAUDE\\fontana-lounge",
+  contact:"+51 944 449 960, loungebar@fontana.pe, Jr. Circuito Los Héroes 526 (investigado jun 2026).",
+  todo:[
+    "Carta representativa: pedir carta real y precios (content.ts:7)",
+    "Enlaces legales con href=\"#\" (content.ts:1074-1075)",
+    "Fotos Unsplash → fotos propias del local",
+    "Favicon por defecto, sin imagen OG"
+  ],
+  edit:["src/lib/content.ts (~1080 líneas; carta y horarios desde l.1038)"]
+},
+{
+  slug:"estado-fit", name:"Estado Fit", type:"Cafetería fitness / postres proteicos", city:"Lima",
+  status:"warn", stack:["Next.js 16","Motion"], pages:["Inicio"],
+  src:"E:\\CLAUDE\\estado-fit",
+  contact:"WhatsApp 51999999999 (placeholder). Email/redes sin verificar. Sin dirección.",
+  todo:[
+    "WhatsApp real (content.ts:25-26)",
+    "Confirmar email, Instagram, TikTok, Facebook",
+    "Agregar dirección / zona de delivery; horarios genéricos (content.ts:228)",
+    "Navbar con href=\"#\" (Navbar.tsx:53)",
+    "README por defecto, favicon por defecto, sin OG; borrar carpeta shots/"
+  ],
+  edit:["src/lib/content.ts"]
+},
+{
+  slug:"ildaura", name:"Ildaura", type:"Restaurante criollo premium", city:"Caracas",
+  status:"warn", stack:["Next.js 16","GSAP","Lenis"], pages:["Inicio (+ modal de menú)"],
+  src:"E:\\CLAUDE\\Ildaura",
+  contact:"Tel. +58 412 555 0186 (patrón ficticio), dirección sin número. Todo parece demo.",
+  todo:[
+    "Teléfono/WhatsApp, dirección exacta, email e IG reales",
+    "Confirmar precios de menús degustación ($35 / $65 / $95)",
+    "Agregar metadataBase + imagen OG",
+    "Fotos Wikimedia/Openverse → propias; borrar research/ antes de entregar"
+  ],
+  edit:["src/lib/content.ts (todo el texto)","src/app/layout.tsx","PLAN.md (dirección de arte)"]
+},
+{
+  slug:"khunan", name:"KHUNAN", type:"Hamburguesería · bagels", city:"Miraflores, Lima",
+  status:"warn", stack:["Next.js 16","GSAP"], pages:["Inicio"],
+  src:"E:\\CLAUDE\\khunan",
+  contact:"WhatsApp 51900000000 y tel. +51 900 000 000 (placeholder). IG y Maps genéricos.",
+  todo:[
+    "WhatsApp, teléfono, Instagram y link de Google Maps reales",
+    "Verificar dirección Av. La Mar 1350; agregar email",
+    "\"Más Info\" con href=\"#\" (content.ts:105)",
+    "Sin metadataBase, sin OG, favicon por defecto; README por defecto; borrar shot.mjs"
+  ],
+  edit:["src/lib/content.ts (~110 líneas)","src/components/"]
+},
+{
+  slug:"la-petite", name:"La Petite", type:"Pâtisserie / pastelería fina", city:"Huancayo (El Tambo)",
+  status:"warn", stack:["Next.js 16","GSAP","Lenis"], pages:["Inicio"],
+  src:"E:\\CLAUDE\\la-petite",
+  contact:"Tel./WhatsApp 964 000 000 marcado \"← reemplazar\". IG y email por confirmar.",
+  todo:[
+    "Teléfono, WhatsApp, IG, email y dirección exacta (content.ts:10-11)",
+    "Reseñas representativas → reales; confirmar precios",
+    "Fotos Wikimedia → fotos de sus postres",
+    "Sin metadataBase ni OG"
+  ],
+  edit:["src/lib/content.ts (marca, menú; horarios l.142)","README.md (lista de pendientes)"]
+},
+{
+  slug:"leodric", name:"LEODRIC", type:"Café de especialidad + tienda", city:"Colombia (+57)",
+  status:"warn", stack:["Next.js 16","GSAP"], pages:["Inicio","/carta","/carrito"],
+  src:"E:\\CLAUDE\\leodric",
+  contact:"+57 310 456 8890, hola@leodric.coffee. Sedes con direcciones genéricas.",
+  todo:[
+    "45 imágenes remotas de Unsplash: descargarlas a public/ (dependen de internet)",
+    "Confirmar ciudad y direcciones de sedes",
+    "Carrito: definir cómo se cierra el pedido (WhatsApp/pasarela)",
+    "Sin README, sin metadataBase ni OG; borrar check-all/console-check/ref-scan/shot.mjs"
+  ],
+  edit:["src/lib/content.ts","src/lib/cart.ts (carrito)"]
+},
+{
+  slug:"cafe-colonial-v3", name:"Café Colonial — v3 (actual)", type:"Café · restaurante · bar", city:"Huancayo",
+  status:"warn", stack:["HTML/CSS/JS"], pages:["index","galeria","reservas","contacto"],
+  src:"E:\\CLAUDE\\cafe-colonial - copia",
+  contact:"WhatsApp 901 444 336, reservas@cafecolonial.pe. Dirección \"por confirmar\".",
+  todo:[
+    "Dirección exacta y mapa real (hoy maps?q=Huancayo genérico)",
+    "Redes FB/IG/TikTok con href=\"#\" (RED_PENDIENTE en contacto.html)",
+    "Buscar *_PENDIENTE: fachada, equipo, salón, panorámica",
+    "Imagen rota: se pide \"Reservacion back.jpg\" pero el archivo es reservacion-back.jpg",
+    "Optimizar imágenes: 86 MB de PNG (~2 MB c/u) → WebP",
+    "Sin meta og:*; limpiar EJEMPLO*.jpg y _backup/"
+  ],
+  edit:["index.html, contacto.html (directo)","css/, js/, assets/images/"]
+},
+{
+  slug:"cafe-colonial-v2", name:"Café Colonial — v2", type:"Café · restaurante · bar", city:"Huancayo",
+  status:"bad", stack:["HTML/CSS/JS"], pages:["index","galeria","reservas","contacto"],
+  src:"E:\\CLAUDE\\cafe-colonial - copia - copia",
+  contact:"Mismos datos que v3.",
+  todo:["Versión anterior, reemplazada por v3. Solo historial."],
+  edit:["—"]
+},
+{
+  slug:"cafe-colonial-v1", name:"Café Colonial — v1", type:"Café · restaurante · bar", city:"Huancayo",
+  status:"bad", stack:["HTML/CSS/JS"], pages:["index (one-page)"],
+  src:"E:\\CLAUDE\\cafe-colonial",
+  contact:"Tel./WhatsApp 901 444 336.",
+  todo:["Primera versión incompleta: galería, reservas y contacto vacíos (TODO Sesión 3/4)","Logo, hero e interior pendientes"],
+  edit:["index.html"]
+},
+{
+  slug:"cafe-colonial-react", name:"Café Colonial — React (prueba)", type:"Prototipo de hero", city:"—",
+  status:"bad", stack:["Next.js 16","shadcn/ui"], pages:["Demo hero"],
+  src:"E:\\CLAUDE\\cafe-colonial-react",
+  contact:"Sin datos.",
+  todo:["Solo demo de scroll-expansion-hero, sin contenido del negocio","Título \"Create Next App\", lang=\"en\", favicon por defecto"],
+  edit:["src/components/ui/demo.tsx"]
+},
+{
+  slug:"landing-restaurante", name:"Landing restaurante (maqueta)", type:"Cocina peruana genérica", city:"Huancayo",
+  status:"bad", stack:["HTML fragmento"], pages:["Una página"],
+  src:"E:\\CLAUDE\\WEBS\\landing_restaurante.html",
+  contact:"+51 964 000 000, @ejemplo.com (placeholder).",
+  todo:["Maqueta sin nombre comercial; formulario sin backend; 7 enlaces href=\"#\"","Útil como plantilla base"],
+  edit:["WEBS/landing_restaurante.html"]
+}
+];
+
+const grid = document.getElementById("grid");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+grid.innerHTML = sites.map(s => `
+<article class="card" data-status="${s.status}" data-text="${esc((s.name+" "+s.type+" "+s.city+" "+s.slug).toLowerCase())}">
+  <div class="thumb">
+    <a href="./${s.slug}/" target="_blank" rel="noopener" aria-label="Abrir ${esc(s.name)}"><img src="./thumbs/${s.slug}.jpg" alt="Portada de ${esc(s.name)}" loading="lazy" decoding="async"></a>
+  </div>
+  <div class="body">
+    <div class="top">
+      <div><h2>${esc(s.name)}</h2><div class="meta">${esc(s.type)} · ${esc(s.city)}</div></div>
+      <span class="status s-${s.status}">${S[s.status]}</span>
+    </div>
+    <div class="chips">${s.stack.map(t=>`<span class="chip">${esc(t)}</span>`).join("")}${s.pages.map(t=>`<span class="chip">${esc(t)}</span>`).join("")}</div>
+    <div class="meta"><b>Contacto en el sitio:</b> ${esc(s.contact)}</div>
+    <details open><summary>Antes de desplegar (${s.todo.length})</summary><ul>${s.todo.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></details>
+    <details><summary>Dónde editar</summary><ul><li>Proyecto: <code>${esc(s.src)}</code></li>${s.edit.map(t=>`<li><code>${esc(t)}</code></li>`).join("")}</ul></details>
+    <div class="actions">
+      <a class="primary" href="./${s.slug}/" target="_blank" rel="noopener">Abrir sitio</a>
+    </div>
+  </div>
+</article>`).join("");
+
+// Filtros
+let f = "all";
+const q = document.getElementById("q");
+function apply(){
+  const term = q.value.trim().toLowerCase();
+  document.querySelectorAll(".card").forEach(c => {
+    c.hidden = !((f==="all"||c.dataset.status===f) && (!term||c.dataset.text.includes(term)));
+  });
+}
+q.addEventListener("input", apply);
+document.querySelectorAll(".bar button").forEach(b => b.addEventListener("click", () => {
+  f = b.dataset.f;
+  document.querySelectorAll(".bar button").forEach(x => x.setAttribute("aria-pressed", x===b));
+  apply();
+}));
+</script>
+</body>
+</html>

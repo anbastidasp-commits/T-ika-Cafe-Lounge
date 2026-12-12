@@ -1,0 +1,4 @@
+:HL["/estado-fit/_next/static/chunks/00jh7mryxgl50.css","style"]
+:HL["/estado-fit/_next/static/media/6bd983bd58a87a3d-s.p.1hey5yyym6mz_.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["https://api.fontshare.com/v2/css?f[]=switzer@300,400,500&display=swap","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}},"staleTime":300,"buildId":"NlRDbFubM8D7frYWWTqYB"}

@@ -1,0 +1,904 @@
+/* ============================================================
+   PAGES.CSS — Café Colonial
+   Estilos de las páginas internas: galeria.html, reservas.html
+   y contacto.html. Se carga DESPUÉS de main.css (reutiliza la
+   navbar, el botón de WhatsApp, .fade-in-up y los tokens de
+   variables.css).
+   ============================================================ */
+
+
+/* ============================================================
+   1. PAGE HERO — banner de cabecera de cada página interna.
+   Imagen con parallax (fixed en desktop) + overlay + título.
+   La imagen se define inline en cada página vía style="--page-hero-img:url(...)".
+   ============================================================ */
+.page-hero {
+  position: relative;
+  min-height: 55vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  background-color: var(--color-text-dark);
+  background-image: var(--page-hero-img);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.page-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--gradient-overlay);
+}
+
+.page-hero__content {
+  position: relative;
+  z-index: 1;
+  padding: 120px 1.25rem 60px; /* deja aire bajo la navbar fija */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.page-hero__eyebrow {
+  font-family: var(--font-script);
+  font-size: clamp(1.6rem, 4.5vw, 2.5rem);
+  color: var(--color-accent);
+  line-height: 1;
+}
+
+.page-hero__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 5.5vw, 3.75rem);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-light);
+}
+
+.page-hero__subtitle {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.9rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-cream);
+  opacity: 0.85;
+}
+
+/* Miga de pan (Inicio / Página) */
+.page-hero__breadcrumb {
+  margin-top: 0.5rem;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: var(--color-cream);
+  opacity: 0.7;
+}
+.page-hero__breadcrumb a {
+  color: var(--color-accent);
+  transition: color var(--transition-fast);
+}
+.page-hero__breadcrumb a:hover { color: var(--color-warm); }
+
+
+/* ============================================================
+   2. SECCIONES BASE + ENCABEZADOS (mismo lenguaje visual
+   que about/menu: eyebrow script + línea dorada + título serif)
+   ============================================================ */
+.page-section {
+  padding: 90px 0;
+  background-color: var(--color-bg-menu);
+}
+.page-section--alt {
+  background-color: var(--color-bg-about);
+  border-top: 1px solid var(--border-gold-strong);
+  border-bottom: 1px solid var(--border-gold-strong);
+}
+
+.section-head {
+  text-align: center;
+  margin-bottom: 56px;
+}
+.section-head__eyebrow {
+  display: block;
+  font-family: var(--font-script);
+  font-size: 2rem;
+  color: var(--color-warm);
+}
+.section-head__line {
+  display: block;
+  width: 60px;
+  height: 2px;
+  background: var(--color-warm);
+  margin: 8px auto 20px;
+}
+.section-head__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 700;
+  color: var(--color-text-light);
+}
+.section-head__sub {
+  max-width: 620px;
+  margin: 16px auto 0;
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--color-cream);
+  opacity: 0.75;
+}
+
+
+/* ============================================================
+   3. CARRUSEL — scroll-snap + flechas + dots (JS en pages.js)
+   ============================================================ */
+.carousel {
+  position: relative;
+}
+
+.carousel__track {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding-bottom: 8px;
+  /* ocultar scrollbar manteniendo el scroll */
+  scrollbar-width: none;
+}
+.carousel__track::-webkit-scrollbar { display: none; }
+
+.carousel__slide {
+  position: relative;
+  flex: 0 0 85%;
+  scroll-snap-align: center;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-img);
+  overflow: hidden;
+  border: 1px solid var(--border-gold);
+}
+
+.carousel__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+.carousel__slide:hover .carousel__img { transform: scale(1.05); }
+
+/* Pie de foto sobre degradado inferior */
+.carousel__caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 40px 20px 16px;
+  background: linear-gradient(180deg, transparent, rgba(26, 15, 10, 0.85));
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  color: var(--color-text-light);
+}
+
+/* Flechas */
+.carousel__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--border-gold);
+  background-color: rgba(26, 15, 10, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--color-cream);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.carousel__arrow:hover {
+  color: var(--color-accent);
+  border-color: var(--border-gold-hover);
+  box-shadow: var(--shadow-cta);
+}
+.carousel__arrow svg { width: 22px; height: 22px; }
+.carousel__arrow--prev { left: 10px; }
+.carousel__arrow--next { right: 10px; }
+
+/* Dots */
+.carousel__dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+.carousel__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: none;
+  background-color: rgba(184, 132, 44, 0.3);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.carousel__dot.is-active {
+  background-color: var(--color-accent);
+  transform: scale(1.3);
+  box-shadow: 0 0 8px rgba(184, 134, 11, 0.6);
+}
+
+
+/* ============================================================
+   4. GALERÍA MASONRY — columnas CSS + hover con caption + lightbox
+   ============================================================ */
+.masonry {
+  columns: 1;
+  column-gap: 20px;
+}
+
+.masonry__item {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin-bottom: 20px;
+  break-inside: avoid;
+  border-radius: var(--radius-img);
+  overflow: hidden;
+  border: 1px solid var(--border-gold);
+  cursor: zoom-in;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+.masonry__item:hover {
+  border-color: var(--border-gold-hover);
+  box-shadow: 0 8px 28px rgba(184, 134, 11, 0.18);
+}
+
+.masonry__img {
+  width: 100%;
+  display: block;
+  transition: transform 0.6s ease;
+}
+.masonry__item:hover .masonry__img { transform: scale(1.06); }
+
+/* Overlay con etiqueta al hover */
+.masonry__label {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 36px 16px 14px;
+  background: linear-gradient(180deg, transparent, rgba(26, 15, 10, 0.9));
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  color: var(--color-text-light);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+.masonry__item:hover .masonry__label {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* -------- Lightbox (JS togglea .is-open) -------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-navbar) + 10);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background-color: rgba(13, 5, 0, 0.92);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-fast);
+}
+.lightbox.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.lightbox__img {
+  max-width: 92vw;
+  max-height: 85vh;
+  border-radius: var(--radius-img);
+  border: 1px solid var(--border-gold-strong);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+.lightbox__close {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--color-cream);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+.lightbox__close:hover { color: var(--color-accent); }
+
+
+/* ============================================================
+   5. ESPACIOS RESERVADOS PARA IMÁGENES (placeholders)
+   Cajas con borde dorado punteado para marcar dónde irán las
+   fotos reales del local. Sustituir por <img> cuando existan.
+   ============================================================ */
+.img-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 220px;
+  border: 2px dashed var(--border-gold-hover);
+  border-radius: var(--radius-img);
+  background-color: rgba(184, 132, 44, 0.05);
+  color: var(--color-warm);
+  text-align: center;
+  padding: 20px;
+}
+.img-slot__icon { width: 36px; height: 36px; opacity: 0.8; }
+.img-slot__text {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+
+/* ============================================================
+   6. FRANJA PARALLAX — imagen fija de fondo + frase + CTA.
+   Imagen inline vía style="--strip-img:url(...)".
+   ============================================================ */
+.parallax-strip {
+  position: relative;
+  min-height: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-image: var(--strip-img);
+  background-size: cover;
+  background-position: center;
+  background-attachment: scroll; /* fixed solo en desktop (media query) */
+}
+.parallax-strip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(26, 15, 10, 0.68);
+}
+.parallax-strip__content {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  padding: 70px 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+.parallax-strip__quote {
+  font-family: var(--font-script);
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  color: var(--color-accent);
+  line-height: 1.2;
+}
+.parallax-strip__text {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  color: var(--color-cream);
+  text-transform: uppercase;
+}
+
+
+/* ============================================================
+   7. BOTONES REUTILIZABLES (mismo lenguaje del hero CTA)
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 36px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  border-radius: 2px;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  will-change: transform;
+}
+.btn svg { width: 18px; height: 18px; }
+
+.btn--gold {
+  color: var(--color-text-dark);
+  background-color: var(--color-accent);
+}
+.btn--gold:hover,
+.btn--gold:focus-visible {
+  background-color: var(--color-warm);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-cta);
+}
+
+.btn--ghost {
+  color: var(--color-cream);
+  background-color: transparent;
+  border: 1px solid var(--border-gold-hover);
+}
+.btn--ghost:hover,
+.btn--ghost:focus-visible {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+  transform: translateY(-2px);
+}
+
+.btn--whatsapp {
+  color: #ffffff;
+  background-color: var(--color-whatsapp);
+}
+.btn--whatsapp:hover,
+.btn--whatsapp:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-whatsapp);
+}
+
+
+/* ============================================================
+   8. TARJETAS DE INFORMACIÓN (horario, capacidad, dirección…)
+   ============================================================ */
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.info-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 32px 24px;
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-img);
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+.info-card:hover {
+  border-color: var(--border-gold-hover);
+  transform: translateY(-4px);
+}
+.info-card__icon {
+  width: 34px;
+  height: 34px;
+  color: var(--color-warm);
+}
+.info-card__title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--color-text-light);
+  letter-spacing: 0.04em;
+}
+.info-card__text {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--color-cream);
+  opacity: 0.8;
+}
+.info-card__text a {
+  color: var(--color-accent);
+  transition: color var(--transition-fast);
+}
+.info-card__text a:hover { color: var(--color-warm); }
+
+
+/* ============================================================
+   9. FORMULARIO DE RESERVAS (envía a WhatsApp vía pages.js)
+   ============================================================ */
+.reserva-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+}
+
+.form-card {
+  padding: 40px 28px;
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-img);
+}
+
+.form__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.form__field { display: flex; flex-direction: column; gap: 6px; }
+
+.form__label {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-warm);
+}
+
+.form__input,
+.form__select,
+.form__textarea {
+  width: 100%;
+  padding: 12px 14px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--color-text-light);
+  background-color: rgba(26, 15, 10, 0.6);
+  border: 1px solid var(--border-gold);
+  border-radius: 3px;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+.form__input:focus,
+.form__select:focus,
+.form__textarea:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.18);
+}
+.form__textarea { resize: vertical; min-height: 90px; }
+
+/* El selector de fecha/hora del navegador en tema oscuro */
+.form__input::-webkit-calendar-picker-indicator { filter: invert(0.8) sepia(0.4); }
+
+.form__actions {
+  margin-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.form__hint {
+  margin-top: 16px;
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.8rem;
+  color: var(--color-cream);
+  opacity: 0.6;
+}
+
+
+/* ============================================================
+   10. PASOS "CÓMO RESERVAR" (numerados con halo dorado)
+   ============================================================ */
+.steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  counter-reset: paso;
+}
+.step {
+  position: relative;
+  padding: 28px 24px 28px 84px;
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-img);
+  counter-increment: paso;
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+.step:hover {
+  border-color: var(--border-gold-hover);
+  transform: translateY(-4px);
+}
+.step::before {
+  content: counter(paso);
+  position: absolute;
+  left: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--color-text-dark);
+  background-color: var(--color-accent);
+  border-radius: 50%;
+  box-shadow: 0 0 18px rgba(184, 134, 11, 0.45);
+}
+.step__title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--color-text-light);
+  margin-bottom: 6px;
+}
+.step__text {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--color-cream);
+  opacity: 0.75;
+}
+
+
+/* ============================================================
+   11. CONTACTO — mapa embebido + redes sociales
+   ============================================================ */
+.map-wrap {
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-img);
+  overflow: hidden;
+  /* el iframe de Maps es claro: el filtro lo integra al tema oscuro */
+}
+.map-wrap iframe {
+  display: block;
+  width: 100%;
+  height: 420px;
+  border: 0;
+  filter: grayscale(0.4) sepia(0.25) brightness(0.85) contrast(1.05);
+}
+
+.social-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.social-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  color: var(--color-cream);
+  border: 1px solid var(--border-gold);
+  border-radius: 999px;
+  transition: all var(--transition-fast);
+}
+.social-btn svg { width: 18px; height: 18px; }
+.social-btn:hover {
+  color: var(--color-accent);
+  border-color: var(--border-gold-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(184, 134, 11, 0.2);
+}
+
+
+/* ============================================================
+   12. BANDA CTA FINAL (enlaza entre páginas)
+   ============================================================ */
+.cta-band {
+  padding: 80px 0;
+  text-align: center;
+  background-color: var(--color-bg-about);
+  border-top: 1px solid var(--border-gold-strong);
+}
+.cta-band__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  color: var(--color-text-light);
+  margin-bottom: 28px;
+}
+.cta-band__actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+
+/* ============================================================
+   13. FOOTER MÍNIMO DE PÁGINAS INTERNAS
+   ============================================================ */
+.footer {
+  padding: 36px 0 110px; /* aire extra para la píldora móvil */
+  text-align: center;
+  background-color: var(--color-bg-menu);
+  border-top: 1px solid var(--border-gold-strong);
+}
+.footer__text {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: var(--color-cream);
+  opacity: 0.55;
+}
+.footer__text a { color: var(--color-accent); }
+
+
+/* ============================================================
+   14. MEDIA QUERIES
+   ============================================================ */
+@media (min-width: 600px) {
+  .masonry { columns: 2; }
+  .info-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 769px) {
+  .carousel__slide { flex-basis: 62%; }
+  .steps { grid-template-columns: repeat(3, 1fr); }
+  .step { padding: 84px 24px 28px; text-align: center; }
+  .step::before { left: 50%; top: 22px; transform: translateX(-50%); }
+
+  /* Parallax real solo en desktop (en móvil causa jank) */
+  .page-hero,
+  .parallax-strip {
+    background-attachment: fixed;
+  }
+
+  .reserva-layout { grid-template-columns: 3fr 2fr; align-items: start; }
+  .form__grid { grid-template-columns: 1fr 1fr; }
+  .form__field--full { grid-column: 1 / -1; }
+  .footer { padding-bottom: 36px; } /* sin píldora inferior en desktop */
+}
+
+@media (min-width: 1025px) {
+  .masonry { columns: 3; }
+  .info-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+
+/* ============================================================
+   15. ESPACIOS (galeria.html) — descripción a la izquierda +
+   carrusel VERTICAL de imágenes a la derecha.
+   ============================================================ */
+.espacios__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+/* --- Columna izquierda: descripción general --- */
+.espacios__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+}
+
+.espacios__subtitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-text-light);
+}
+
+.espacios__paragraph {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.98rem;
+  line-height: 1.8;
+  color: var(--color-cream);
+  opacity: 0.85;
+}
+
+.espacios__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.espacios__list li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: 18px;
+  border-left: 2px solid var(--color-warm);
+}
+
+.espacios__list-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--color-text-light);
+  letter-spacing: 0.04em;
+}
+
+.espacios__list-sub {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.85rem;
+  color: var(--color-cream);
+  opacity: 0.7;
+}
+
+/* --- Columna derecha: carrusel vertical (scroll-snap en Y) --- */
+.vcarousel {
+  position: relative;
+}
+
+.vcarousel__track {
+  height: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  border-radius: var(--radius-img);
+}
+.vcarousel__track::-webkit-scrollbar { display: none; }
+
+.vcarousel__slide {
+  flex-shrink: 0;
+  height: 100%;
+  scroll-snap-align: start;
+  border-radius: var(--radius-img);
+  overflow: hidden;
+}
+
+/* Si el slide lleva <img> real (al reemplazar los placeholders) */
+.vcarousel__slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+.vcarousel__slide:hover img { transform: scale(1.05); }
+
+/* Flechas arriba/abajo, centradas y flotando sobre el track */
+.vcarousel__arrow {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--border-gold);
+  background-color: rgba(26, 15, 10, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--color-cream);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.vcarousel__arrow:hover {
+  color: var(--color-accent);
+  border-color: var(--border-gold-hover);
+  box-shadow: var(--shadow-cta);
+}
+.vcarousel__arrow svg { width: 22px; height: 22px; }
+.vcarousel__arrow--up   { top: 10px; }
+.vcarousel__arrow--down { bottom: 10px; }
+
+@media (min-width: 769px) {
+  .espacios__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+  }
+  .vcarousel__track { height: 520px; }
+}

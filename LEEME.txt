@@ -1,0 +1,33 @@
+HISTORIAL DE WEBS — RESTAURANTES, CAFETERÍAS Y PIZZERÍAS
+=========================================================
+
+Cada carpeta es un sitio exportado a HTML estático, listo para servir.
+
+CÓMO VERLOS
+-----------
+Esta carpeta (HISTORIAL-WEBS-RESTAURANTES) debe ser la RAÍZ del servidor,
+porque los sitios Next.js están compilados con rutas /<carpeta>/...
+
+  - Local:  doble clic en servir.bat  ->  http://localhost:4000
+            (o: npx serve -l 4000 .   /  XAMPP con esta carpeta como htdocs)
+  - Hosting: sube TODO el contenido a la raíz del dominio o subdominio
+            (ej. demos.tudominio.com/), NO dentro de una subcarpeta.
+
+Abrir index.html con doble clic (file://) NO funciona para los sitios Next.js.
+
+ACTUALIZAR TRAS EDITAR UN PROYECTO
+----------------------------------
+Edita el proyecto original en E:\CLAUDE\<proyecto> y luego, desde esta carpeta:
+
+  node _tools/build-all.mjs                 (regenera todos)
+  node _tools/build-all.mjs khunan leodric  (solo esos)
+
+Después, con servir.bat abierto, actualiza la foto de portada del índice:
+
+  node _tools/make-thumbs.mjs khunan        (o sin nombre = todas)
+
+El script de build no modifica los proyectos: cambia next.config.ts temporalmente
+y lo restaura al terminar.
+
+Para desplegar UN sitio solo en su dominio propio, usa el build normal del
+proyecto (npm run build / npm run static), no estas copias (llevan basePath).

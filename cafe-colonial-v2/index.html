@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ====================== SEO BÁSICO ======================
+       (El SEO completo se afinará en la Sesión 5 — Fase 3) -->
+  <title>Café Colonial — El placer de sentirse como reyes | Huancayo</title>
+  <meta name="description" content="Café · Restaurante · Bar de estilo colonial en Huancayo, Perú. Reserva tu mesa por WhatsApp y vive el placer de sentirte como rey." />
+  <meta name="theme-color" content="#800000" />
+  <link rel="icon" type="image/png" href="assets/images/logo-2.png" />
+
+  <!-- ====================== TIPOGRAFÍAS (Google Fonts) ======================
+       Playfair Display (display/títulos) + Lato (cuerpo/UI). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Playfair Display (títulos) + Lato (cuerpo) + Great Vibes (acentos manuscritos, estilo Zester) -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&family=Great+Vibes&display=swap" rel="stylesheet" />
+
+  <!-- ====================== HOJAS DE ESTILO ======================
+       Orden importa: reset → variables → main. -->
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+
+<body>
+
+  <!-- ============================================================
+       NAVBAR — Fija, transparente sobre el hero.
+       Al scrollear >80px obtiene fondo (JS añade .navbar--scrolled).
+       Menú "tubelight": píldora flotante con blur y lámpara dorada
+       sobre el ítem activo (scrollspy en JS añade .is-active).
+       Desktop: texto centrado arriba · Móvil: íconos en píldora
+       fija al fondo de la pantalla (sin hamburguesa).
+       ============================================================ -->
+  <header class="navbar" id="navbar">
+    <div class="navbar__inner">
+
+      <!-- Marca / logo -->
+      <a href="#hero" class="navbar__brand" aria-label="Café Colonial — Inicio">
+        <img class="navbar__logo" src="assets/images/logo-cafe-colonial.png" alt="Café Colonial" />
+      </a>
+
+      <!-- Menú tubelight: cada link lleva ícono (móvil) + texto (desktop).
+           Íconos: SVG inline estilo lucide, stroke currentColor. -->
+      <nav class="navbar__menu" id="navMenu" aria-label="Navegación principal">
+
+        <a class="navbar__link is-active" href="#hero" data-section="hero">
+          <svg class="navbar__link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          <span class="navbar__link-text">Inicio</span>
+        </a>
+
+        <a class="navbar__link" href="#about" data-section="about">
+          <svg class="navbar__link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span class="navbar__link-text">Nosotros</span>
+        </a>
+
+        <a class="navbar__link" href="#menu" data-section="menu">
+          <svg class="navbar__link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/>
+            <path d="M7 2v20"/>
+            <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+          </svg>
+          <span class="navbar__link-text">Menú</span>
+        </a>
+
+        <a class="navbar__link" href="galeria.html">
+          <svg class="navbar__link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/>
+            <circle cx="9" cy="9" r="2"/>
+            <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+          </svg>
+          <span class="navbar__link-text">Galería</span>
+        </a>
+
+        <a class="navbar__link" href="reservas.html">
+          <svg class="navbar__link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 2v4"/><path d="M16 2v4"/>
+            <rect width="18" height="18" x="3" y="4" rx="2"/>
+            <path d="M3 10h18"/><path d="m9 16 2 2 4-4"/>
+          </svg>
+          <span class="navbar__link-text">Reservas</span>
+        </a>
+
+        <a class="navbar__link" href="contacto.html">
+          <svg class="navbar__link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span class="navbar__link-text">Contacto</span>
+        </a>
+
+      </nav>
+
+      <!-- Acciones a la derecha: teléfono (desktop) + CTA reservar (estilo Zester "Booking Now!") -->
+      <div class="navbar__actions">
+        <a class="navbar__phone" href="tel:+51901444336" aria-label="Llamar a Café Colonial">
+          +51 901 444 336
+        </a>
+        <a class="navbar__cta"
+           href="https://wa.me/51901444336?text=Hola%2C%20quiero%20reservar%20una%20mesa%20en%20Caf%C3%A9%20Colonial.%20Mi%20nombre%20es%20%5BNombre%5D%2C%20para%20%5BN%20personas%5D%20el%20%5Bfecha%5D%20a%20las%20%5Bhora%5D."
+           target="_blank" rel="noopener noreferrer">
+          Reservar
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+
+  <main>
+
+    <!-- ============================================================
+         HERO — Pantalla completa (100vh).
+         Imagen de fondo + overlay + título + subtítulo + CTA reserva
+         + indicador de scroll animado.
+         ============================================================ -->
+    <section class="hero" id="hero">
+
+      <!-- Video de fondo en bucle (sin audio; playsinline para autoplay en móvil).
+           El background de .hero en CSS queda como fallback mientras carga. -->
+      <video class="hero__video" id="heroVideo"
+             autoplay muted loop playsinline preload="auto"
+             aria-hidden="true">
+        <source src="assets/videos/coffee-25fps.mp4" type="video/mp4" />
+      </video>
+
+      <!-- Overlay oscuro sobre el video: sombra con fade 30% → 70% en 5s -->
+      <div class="hero__overlay" aria-hidden="true"></div>
+
+      <!-- Contenido centrado (JS añade .is-visible para el fade-in-up) -->
+      <div class="hero__content" id="heroContent">
+
+        <!-- Eyebrow manuscrito (estilo Zester "Welcome To Zester") -->
+        <p class="hero__eyebrow">Bienvenidos a Café Colonial</p>
+
+        <h1 class="hero__title">El placer de sentirse como reyes</h1>
+
+        <p class="hero__subtitle">Café · Restaurante · Bar — Huancayo, Perú</p>
+
+        <!-- CTA principal → WhatsApp pre-armado de reserva -->
+        <a class="hero__cta"
+           href="https://wa.me/51901444336?text=Hola%2C%20quiero%20reservar%20una%20mesa%20en%20Caf%C3%A9%20Colonial.%20Mi%20nombre%20es%20%5BNombre%5D%2C%20para%20%5BN%20personas%5D%20el%20%5Bfecha%5D%20a%20las%20%5Bhora%5D."
+           target="_blank" rel="noopener noreferrer">
+          Reservar mesa
+        </a>
+      </div>
+
+      <!-- Indicador de scroll (chevron animado, CSS puro).
+           JS le añade .is-hidden tras 100px de scroll. -->
+      <a class="hero__scroll" id="heroScroll" href="#about" aria-label="Desplázate hacia abajo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+             aria-hidden="true">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </a>
+
+    </section>
+
+
+    <!-- ============================================================
+         ABOUT — "Nosotros" (Sesión 2)
+         Historia del local, ambiente colonial, propuesta de valor.
+         "Taste perception / Tradicional & Moderno" + CTA secundario.
+         ============================================================ -->
+    <section class="about" id="about">
+      <div class="container">
+        <div class="about__grid">
+
+          <!-- Columna izquierda: texto -->
+          <div class="about__text">
+            <span class="about__eyebrow">Nuestra historia</span>
+            <span class="about__line" aria-hidden="true"></span>
+            <h2 class="about__title">Más que un café,<br>una experiencia</h2>
+            <p class="about__paragraph">
+              Desde el corazón de Huancayo, Café Colonial nació con una misión:
+              reunir lo mejor de la gastronomía peruana en un ambiente de elegancia
+              atemporal. Nuestros salones, el café de Chanchamayo y la música en vivo
+              cada noche hacen de cada visita un momento para recordar.
+            </p>
+
+            <!-- Tres bloques de íconos (SVG inline, sin imágenes externas) -->
+            <div class="about__features">
+
+              <!-- Bloque 1: horario -->
+              <div class="about__feature">
+                <svg class="about__feature-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm.75-13h-1.5v5.69l4.28 2.57.77-1.28-3.55-2.11z"/>
+                </svg>
+                <span class="about__feature-title">Abierto todos los días</span>
+                <span class="about__feature-sub">8:00 am – 1:00 am</span>
+              </div>
+
+              <!-- Bloque 2: música en vivo -->
+              <div class="about__feature">
+                <svg class="about__feature-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3z"/>
+                </svg>
+                <span class="about__feature-title">Música en vivo</span>
+                <span class="about__feature-sub">Cada noche</span>
+              </div>
+
+              <!-- Bloque 3: capacidad -->
+              <div class="about__feature">
+                <svg class="about__feature-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 16 3 6l5.5 4L12 4l3.5 6L21 6l-2 10zm0 2h14v2H5z"/>
+                </svg>
+                <span class="about__feature-title">Capacidad para</span>
+                <span class="about__feature-sub">+100 personas</span>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Columna derecha: imagen -->
+          <div class="about__image-wrapper">
+            <!-- IMAGEN_INTERIOR_PENDIENTE: cuando exista assets/images/interior.jpg,
+                 descomentar la <img> y eliminar el div de respaldo. -->
+            <!-- <img class="about__image" src="assets/images/interior.jpg" alt="Interior de Café Colonial" /> -->
+            <div class="about__image-fallback" aria-hidden="true"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         MENÚ — Carta completa por categorías
+         Desayunos · Almuerzos · Cafetería · Coctelería · Postres · Otros · Menú del Día.
+         Imágenes en assets/images/ con lazy loading.
+         ============================================================ -->
+    <section class="menu" id="menu">
+      <div class="container">
+
+        <!-- Encabezado de sección (centrado) -->
+        <div class="menu__header">
+          <span class="menu__eyebrow">Sabores de casa</span>
+          <span class="menu__line" aria-hidden="true"></span>
+          <h2 class="menu__title">Nuestra Carta</h2>
+        </div>
+
+        <!-- Tabs de categorías -->
+        <div class="menu__tabs" role="tablist" aria-label="Categorías de la carta">
+          <button class="menu__tab menu__tab--active" data-tab="desayunos" role="tab">Desayunos</button>
+          <button class="menu__tab" data-tab="almuerzos" role="tab">A la Carta</button>
+          <button class="menu__tab" data-tab="cafeteria" role="tab">Cafetería</button>
+          <button class="menu__tab" data-tab="cocteleria" role="tab">Coctelería</button>
+          <button class="menu__tab" data-tab="postres" role="tab">Postres</button>
+          <button class="menu__tab" data-tab="otros" role="tab">Otros</button>
+          <button class="menu__tab" data-tab="diario" role="tab">Menú del Día</button>
+        </div>
+
+        <!-- ===== Grid: Desayunos (activo al cargar) ===== -->
+        <div class="menu__grid" data-grid="desayunos" role="tabpanel">
+          <article class="menu__card menu__card--with-img">
+            <div class="menu__card__img-wrap">
+              <img class="menu__card__img" src="assets/images/D-Americano.jpg" alt="Desayuno Americano" loading="lazy" />
+            </div>
+            <div class="menu__card__body">
+              <h3 class="menu__card__name">Desayuno Americano</h3>
+              <div class="menu__card__divider" aria-hidden="true"></div>
+              <p class="menu__card__description">Huevos revueltos con jamón, tostadas artesanales, jugo natural y café de la casa</p>
+            </div>
+          </article>
+          <article class="menu__card">
+            <h3 class="menu__card__name">Desayuno Criollo</h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+            <p class="menu__card__description">Pan de yema, queso fresco, embutidos, café Chanchamayo y chicha morada</p>
+          </article>
+          <article class="menu__card menu__card--with-img">
+            <div class="menu__card__img-wrap">
+              <img class="menu__card__img" src="assets/images/D-chicharron.jpg" alt="Chicharrón Huanca" loading="lazy" />
+            </div>
+            <div class="menu__card__body">
+              <h3 class="menu__card__name">Chicharrón Huanca</h3>
+              <div class="menu__card__divider" aria-hidden="true"></div>
+              <p class="menu__card__description">Con mote, papa dorada, ají amarillo y café Chanchamayo</p>
+            </div>
+          </article>
+          <article class="menu__card menu__card--with-img">
+            <div class="menu__card__img-wrap">
+              <img class="menu__card__img" src="assets/images/D-Lomo%20saltado.jpg" alt="Desayuno Lomo Saltado" loading="lazy" />
+            </div>
+            <div class="menu__card__body">
+              <h3 class="menu__card__name">Desayuno Lomo Saltado</h3>
+              <div class="menu__card__divider" aria-hidden="true"></div>
+              <p class="menu__card__description">Lomo saltado criollo con papa tostada, pan artesanal y jugo natural</p>
+            </div>
+          </article>
+          <article class="menu__card menu__card--with-img">
+            <div class="menu__card__img-wrap">
+              <img class="menu__card__img" src="assets/images/D-Selvatico.jpg" alt="Desayuno Selvático" loading="lazy" />
+            </div>
+            <div class="menu__card__body">
+              <h3 class="menu__card__name">Desayuno Selvático</h3>
+              <div class="menu__card__divider" aria-hidden="true"></div>
+              <p class="menu__card__description">Yuca frita, cecina, plátano maduro, huevos al gusto y chicha morada</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- ===== Grid: A la Carta ===== -->
+        <div class="menu__grid" data-grid="almuerzos" role="tabpanel" style="display: none;">
+
+          <!-- Chancho -->
+          <div style="grid-column:1/-1; padding-bottom:0.5rem; border-bottom:1px solid var(--border-gold-strong);">
+            <h3 style="font-family:var(--font-display); font-size:1.3rem; font-weight:700; color:var(--color-warm); letter-spacing:0.04em;">Chancho</h3>
+          </div>
+
+          <article class="menu__card menu__card--with-img">
+            <div class="menu__card__img-wrap">
+              <img class="menu__card__img" src="assets/images/Chicharron%20Clasico.jpg" alt="Chicharrón Clásico" loading="lazy" />
+            </div>
+            <div class="menu__card__body">
+              <h3 class="menu__card__name">Chicharrón Clásico</h3>
+              <div class="menu__card__divider" aria-hidden="true"></div>
+              <p class="menu__card__description">Chicharrón de cerdo crujiente — <strong>S/. 15</strong></p>
+            </div>
+          </article>
+
+          <article class="menu__card menu__card--with-img">
+            <div class="menu__card__img-wrap">
+              <img class="menu__card__img" src="assets/images/Chuleta%20a%20la%20plancha.jpg" alt="Chuleta De Chancho A La Plancha" loading="lazy" />
+            </div>
+            <div class="menu__card__body">
+              <h3 class="menu__card__name">Chuleta De Chancho A La Plancha</h3>
+              <div class="menu__card__divider" aria-hidden="true"></div>
+              <p class="menu__card__description">
+                · Con Arroz Y Papas Fritas — <strong>S/. 20</strong><br>
+                · Tallarines A La: Huancaína, Pesto Ó Alfredo — <strong>S/. 20</strong><br>
+                · Papas, Huevos Y Ensalada Todo Cocido Al Vapor — <strong>S/. 20</strong>
+              </p>
+            </div>
+          </article>
+
+          <!-- Pollo -->
+          <div style="grid-column:1/-1; padding-bottom:0.5rem; border-bottom:1px solid var(--border-gold-strong); margin-top:0.5rem;">
+            <h3 style="font-family:var(--font-display); font-size:1.3rem; font-weight:700; color:var(--color-warm); letter-spacing:0.04em;">Pollo</h3>
+          </div>
+
+          <article class="menu__card menu__card--with-img">
+            <div class="menu__card__img-wrap">
+              <img class="menu__card__img" src="assets/images/Pollo%20a%20la%20plancha.jpg" alt="Filete De Pollo A La Plancha" loading="lazy" />
+            </div>
+            <div class="menu__card__body">
+              <h3 class="menu__card__name">Filete De Pollo A La Plancha</h3>
+              <div class="menu__card__divider" aria-hidden="true"></div>
+              <p class="menu__card__description">
+                · Con Arroz Y Papas Fritas — <strong>S/. 20</strong><br>
+                · Tallarines A La: Huancaína, Pesto Ó Alfredo — <strong>S/. 20</strong><br>
+                · Papas, Huevos Y Ensalada Todo Cocido Al Vapor — <strong>S/. 20</strong>
+              </p>
+            </div>
+          </article>
+
+          <article class="menu__card menu__card--with-img">
+            <div class="menu__card__img-wrap">
+              <img class="menu__card__img" src="assets/images/Pollo%20saltado.jpg" alt="Pollo Saltado" loading="lazy" />
+            </div>
+            <div class="menu__card__body">
+              <h3 class="menu__card__name">Pollo Saltado</h3>
+              <div class="menu__card__divider" aria-hidden="true"></div>
+              <p class="menu__card__description">Trozos de pollo salteados con pimientos, cebolla y tomate — <strong>S/. 25</strong></p>
+            </div>
+          </article>
+
+          <!-- Res - Lomo Fino -->
+          <div style="grid-column:1/-1; padding-bottom:0.5rem; border-bottom:1px solid var(--border-gold-strong); margin-top:0.5rem;">
+            <h3 style="font-family:var(--font-display); font-size:1.3rem; font-weight:700; color:var(--color-warm); letter-spacing:0.04em;">Res — Lomo Fino</h3>
+          </div>
+
+          <article class="menu__card menu__card--with-img">
+            <div class="menu__card__img-wrap">
+              <img class="menu__card__img" src="assets/images/Lomo%20fino%20a%20la%20parrilla.jpg" alt="Filete De Lomo Fino A La Parrilla" loading="lazy" />
+            </div>
+            <div class="menu__card__body">
+              <h3 class="menu__card__name">Filete De Lomo Fino A La Parrilla</h3>
+              <div class="menu__card__divider" aria-hidden="true"></div>
+              <p class="menu__card__description">
+                · Con Arroz Y Papas Fritas — <strong>S/. 25</strong><br>
+                · Tallarines A La: Huancaína, Pesto Ó Alfredo — <strong>S/. 35</strong><br>
+                · Papas, Huevos Y Ensalada Todo Cocido Al Vapor — <strong>S/. 35</strong>
+              </p>
+            </div>
+          </article>
+
+          <article class="menu__card">
+            <h3 class="menu__card__name">Lomo Saltado</h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+            <p class="menu__card__description">
+              · Clásico (Arroz Y Papas Fritas) — <strong>S/. 30</strong><br>
+              · Tallarines A La: Huancaína, Pesto Ó Alfredo — <strong>S/. 30</strong>
+            </p>
+          </article>
+
+          <!-- Guarniciones -->
+          <div style="grid-column:1/-1; padding-bottom:0.5rem; border-bottom:1px solid var(--border-gold-strong); margin-top:0.5rem;">
+            <h3 style="font-family:var(--font-display); font-size:1.3rem; font-weight:700; color:var(--color-warm); letter-spacing:0.04em;">Guarniciones</h3>
+          </div>
+
+          <article class="menu__card">
+            <h3 class="menu__card__name">Papas Fritas</h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+            <p class="menu__card__description">Porción personal — <strong>S/. 5</strong></p>
+          </article>
+
+          <article class="menu__card">
+            <h3 class="menu__card__name">Papas Nativas Cocidas Al Vapor</h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+            <p class="menu__card__description"><strong>S/. 5</strong></p>
+          </article>
+
+          <article class="menu__card">
+            <h3 class="menu__card__name">Yucas Fritas</h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+            <p class="menu__card__description">Porción personal — <strong>S/. 5</strong></p>
+          </article>
+
+          <article class="menu__card">
+            <h3 class="menu__card__name">Arroz Blanco</h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+            <p class="menu__card__description">Porción personal — <strong>S/. 5</strong></p>
+          </article>
+
+          <article class="menu__card">
+            <h3 class="menu__card__name">2 Huevos Fritos</h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+            <p class="menu__card__description"><strong>S/. 5</strong></p>
+          </article>
+
+          <article class="menu__card">
+            <h3 class="menu__card__name">Ensalada</h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+            <p class="menu__card__description">Porción personal — <strong>S/. 10</strong></p>
+          </article>
+
+        </div>
+
+        <!-- ===== Grid: Cafetería ===== -->
+        <div class="menu__grid" data-grid="cafeteria" role="tabpanel" style="display: none;">
+
+          <!-- Cafés -->
+          <div style="grid-column:1/-1; padding-bottom:0.5rem; border-bottom:1px solid var(--border-gold-strong);">
+            <h3 style="font-family:var(--font-display); font-size:1.3rem; font-weight:700; color:var(--color-warm); letter-spacing:0.04em;">Cafés</h3>
+          </div>
+
+          <article class="menu__card">
+            <h3 class="menu__card__name">Café Pasado</h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+            <p class="menu__card__description"><strong>S/. 5</strong></p>
+          </article>
+
+          <article class="menu__card">
+            <h3 class="menu__card__name">Café Expreso</h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+            <p class="menu__card__description"><strong>S/. 8</strong></p>
+          </article>
+
+          <article class="menu__card menu__card--with-img">
+            <div class="menu__card__img-wrap">
+              <img class="menu__card__img" src="assets/images/Cafe%20Americano.jpg" alt="Café Americano" loading="lazy" />
+            </div>
+            <div class="menu__card__body">
+              <h3 class="menu__card__name">Café Americano</h3>
+              <div class="menu__card__divider" aria-hidden="true"></div>
+              <p class="menu__card__description">Espresso largo con agua caliente, suave y reconfortante — <strong>S/. 8</strong></p>
+            </div>
+          </article>
+
+          <article class="menu__card">
+            <h3 class="menu__card__name">Café Capuccino</h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+            <p class="menu__card__description">Espresso doble con leche vaporizada y espuma sedosa — <strong>S/. 15</strong></p>
+          </article>
+
+          <article class="menu__card">
+            <h3 class="menu__card__name">Café Latte</h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+            <p class="menu__card__description">Espresso suave con leche cremosa, frío o caliente — <strong>S/. 15</strong></p>
+          </article>
+
+          <article class="menu__card menu__card--with-img">
+            <div class="menu__card__img-wrap">
+              <img class="menu__card__img" src="assets/images/Cafe%20mocca.jpg" alt="Café Moka" loading="lazy" />
+            </div>
+            <div class="menu__card__body">
+              <h3 class="menu__card__name">Café Moka</h3>
+              <div class="menu__card__divider" aria-hidden="true"></div>
+              <p class="menu__card__description">Espresso con chocolate caliente, leche vaporizada y cacao en polvo — <strong>S/. 15</strong></p>
+            </div>
+          </article>
+
+          <!-- Sándwiches -->
+          <div style="grid-column:1/-1; padding-bottom:0.5rem; border-bottom:1px solid var(--border-gold-strong); margin-top:0.5rem;">
+            <h3 style="font-family:var(--font-display); font-size:1.3rem; font-weight:700; color:var(--color-warm); letter-spacing:0.04em;">Sándwiches</h3>
+          </div>
+
+          <article class="menu__card">
+            <h3 class="menu__card__name">Sándwich Mixto</h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+            <p class="menu__card__description"><strong>S/. 10</strong></p>
+          </article>
+
+          <article class="menu__card menu__card--with-img">
+            <div class="menu__card__img-wrap">
+              <img class="menu__card__img" src="assets/images/Sandwhich%20pollo.jpg" alt="Sándwich De Pollo" loading="lazy" />
+            </div>
+            <div class="menu__card__body">
+              <h3 class="menu__card__name">Sándwich De Pollo</h3>
+              <div class="menu__card__divider" aria-hidden="true"></div>
+              <p class="menu__card__description">Pollo desmenuzado, lechuga fresca y tomate en pan artesanal tostado — <strong>S/. 15</strong></p>
+            </div>
+          </article>
+
+          <article class="menu__card menu__card--with-img">
+            <div class="menu__card__img-wrap">
+              <img class="menu__card__img" src="assets/images/Snadwhich%20triple.jpg" alt="Sándwich Triple" loading="lazy" />
+            </div>
+            <div class="menu__card__body">
+              <h3 class="menu__card__name">Sándwich Triple</h3>
+              <div class="menu__card__divider" aria-hidden="true"></div>
+              <p class="menu__card__description">Tres capas con jamón, queso, huevo y mostaza — <strong>S/. 15</strong></p>
+            </div>
+          </article>
+
+          <article class="menu__card">
+            <h3 class="menu__card__name">Butifarra (Pan Con Jamón)</h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+            <p class="menu__card__description"><strong>S/. 15</strong></p>
+          </article>
+
+          <article class="menu__card">
+            <h3 class="menu__card__name">Pan Con Chicharrón</h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+            <p class="menu__card__description"><strong>S/. 15</strong></p>
+          </article>
+
+          <!-- Fríos Artesanales -->
+          <div style="grid-column:1/-1; padding-bottom:0.5rem; border-bottom:1px solid var(--border-gold-strong); margin-top:0.5rem;">
+            <h3 style="font-family:var(--font-display); font-size:1.3rem; font-weight:700; color:var(--color-warm); letter-spacing:0.04em;">Fríos Artesanales</h3>
+          </div>
+
+          <article class="menu__card">
+            <h3 class="menu__card__name">Helados Artesanales Con Toppings En Copa</h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+            <p class="menu__card__description">
+              Sabores: Cacao 70%, Capuchino, Fresa, Vainilla, Coco, Oreo — <strong>S/. 10</strong>
+            </p>
+          </article>
+
+          <article class="menu__card">
+            <h3 class="menu__card__name">Frappes Gourmet Con Toppings</h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+            <p class="menu__card__description">
+              Sabores: Cacao 70%, Capuchino, Fresa, Vainilla, Coco, Oreo — <strong>S/. 10</strong>
+            </p>
+          </article>
+
+          <article class="menu__card">
+            <h3 class="menu__card__name">Milkshake Gourmet Con Toppings</h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+            <p class="menu__card__description">
+              Sabores: Cacao 70%, Capuchino, Fresa, Vainilla, Coco, Oreo — <strong>S/. 10</strong>
+            </p>
+          </article>
+
+        </div>
+
+        <!-- ===== Grid: Coctelería ===== -->
+        <div class="menu__grid" data-grid="cocteleria" role="tabpanel" style="display: none;">
+
+          <!-- Cócteles Calientes -->
+          <div style="grid-column:1/-1; padding-bottom:0.5rem; border-bottom:1px solid var(--border-gold-strong);">
+            <h3 style="font-family:var(--font-display); font-size:1.3rem; font-weight:700; color:var(--color-warm); letter-spacing:0.04em;">Cócteles Calientes</h3>
+          </div>
+
+          <article class="menu__card menu__card--collapsible">
+            <h3 class="menu__card__name">Naranjita Con Pisco</h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+            <p class="menu__card__description">
+              · Pisco Caravedo (Personal) — <strong>S/. 10</strong><br>
+              · Pisco Caravedo (Litro) — <strong>S/. 35</strong><br>
+              · Pisco 4 Gallos (Personal) — <strong>S/. 15</strong><br>
+              · Pisco 4 Gallos (Litro) — <strong>S/. 50</strong>
+            </p>
+          </article>
+
+          <article class="menu__card menu__card--collapsible">
+            <h3 class="menu__card__name">Hierbas &amp; Frutos Con Ron</h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+            <p class="menu__card__description">
+              · Ron Havana Especial (Personal) — <strong>S/. 10</strong><br>
+              · Ron Havana Especial (Litro) — <strong>S/. 35</strong><br>
+              · Ron Flor De Caña (Personal) — <strong>S/. 15</strong><br>
+              · Ron Flor De Caña (Litro) — <strong>S/. 50</strong>
+            </p>
+          </article>
+
+          <article class="menu__card menu__card--collapsible">
+            <h3 class="menu__card__name">Canelazo Con Whisky</h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+            <p class="menu__card__description">
+              · Whisky Johnnie Walker (Personal) — <strong>S/. 15</strong><br>
+              · Whisky Johnnie Walker (Litro) — <strong>S/. 50</strong><br>
+              · Whiskey Jack Daniels N°7 (Personal) — <strong>S/. 20</strong><br>
+              · Whiskey Jack Daniels N°7 (Litro) — <strong>S/. 60</strong>
+            </p>
+          </article>
+
+          <article class="menu__card menu__card--collapsible">
+            <h3 class="menu__card__name">Antigripal Con Blend De Piscos</h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+            <p class="menu__card__description">
+              · Personal — <strong>S/. 10</strong><br>
+              · Litro — <strong>S/. 35</strong>
+            </p>
+          </article>
+
+          <article class="menu__card menu__card--collapsible">
+            <h3 class="menu__card__name">Especias Con Vino</h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+            <p class="menu__card__description">
+              · Personal — <strong>S/. 10</strong><br>
+              · Litro — <strong>S/. 35</strong>
+            </p>
+          </article>
+
+          <!-- Cócteles Fríos -->
+          <div style="grid-column:1/-1; padding-bottom:0.5rem; border-bottom:1px solid var(--border-gold-strong);">
+            <h3 style="font-family:var(--font-display); font-size:1.3rem; font-weight:700; color:var(--color-warm); letter-spacing:0.04em;">Cócteles Fríos</h3>
+          </div>
+
+          <article class="menu__card menu__card--collapsible">
+            <h3 class="menu__card__name">Mojito</h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+            <p class="menu__card__description">
+              · Clásico (Personal) — <strong>S/. 15</strong><br>
+              · Clásico (Litro) — <strong>S/. 50</strong><br>
+              · Maracuyá (Personal) — <strong>S/. 20</strong><br>
+              · Maracuyá (Litro) — <strong>S/. 60</strong><br>
+              · Fresa (Personal) — <strong>S/. 20</strong><br>
+              · Fresa (Litro) — <strong>S/. 60</strong>
+            </p>
+          </article>
+
+          <article class="menu__card menu__card--collapsible">
+            <h3 class="menu__card__name">Chilcano</h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+            <p class="menu__card__description">
+              · Clásico (Personal) — <strong>S/. 10</strong><br>
+              · Clásico (Litro) — <strong>S/. 35</strong><br>
+              · Maracuyá (Personal) — <strong>S/. 15</strong><br>
+              · Maracuyá (Litro) — <strong>S/. 50</strong><br>
+              · Flor De Jamaica (Personal) — <strong>S/. 15</strong><br>
+              · Flor De Jamaica (Litro) — <strong>S/. 50</strong>
+            </p>
+          </article>
+
+          <article class="menu__card menu__card--collapsible">
+            <h3 class="menu__card__name">Cuba Libre</h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+            <p class="menu__card__description">
+              · Ron Añejo Especial (Personal) — <strong>S/. 10</strong><br>
+              · Ron Añejo Especial (Litro) — <strong>S/. 35</strong><br>
+              · Ron Havana Club Especial (Personal) — <strong>S/. 15</strong><br>
+              · Ron Havana Club Especial (Litro) — <strong>S/. 50</strong>
+            </p>
+          </article>
+
+          <article class="menu__card menu__card--collapsible">
+            <h3 class="menu__card__name">Sangria</h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+            <p class="menu__card__description">
+              · Personal — <strong>S/. 15</strong><br>
+              · Litro — <strong>S/. 50</strong>
+            </p>
+          </article>
+
+          <article class="menu__card menu__card--collapsible">
+            <h3 class="menu__card__name">Tinto De Verano</h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+            <p class="menu__card__description">
+              · Personal — <strong>S/. 15</strong><br>
+              · Litro — <strong>S/. 50</strong>
+            </p>
+          </article>
+
+          <article class="menu__card menu__card--collapsible">
+            <h3 class="menu__card__name">Pisco Sour</h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+            <p class="menu__card__description">
+              · Clásico — <strong>S/. 15</strong><br>
+              · Maracuyá — <strong>S/. 20</strong><br>
+              · Aguaymanto — <strong>S/. 20</strong>
+            </p>
+          </article>
+
+          <article class="menu__card menu__card--collapsible">
+            <h3 class="menu__card__name">Caipirinha</h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+            <p class="menu__card__description">
+              · Clásico (Limón) — <strong>S/. 15</strong><br>
+              · Maracuyá — <strong>S/. 20</strong><br>
+              · Fresa — <strong>S/. 20</strong>
+            </p>
+          </article>
+
+          <article class="menu__card">
+            <h3 class="menu__card__name" style="display:flex; justify-content:space-between; align-items:center;">Amor En Llamas <strong style="color:var(--color-warm); font-size:0.95rem;">S/. 25</strong></h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+          </article>
+
+          <article class="menu__card">
+            <h3 class="menu__card__name" style="display:flex; justify-content:space-between; align-items:center;">Piña Colada <strong style="color:var(--color-warm); font-size:0.95rem;">S/. 20</strong></h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+          </article>
+
+          <article class="menu__card">
+            <h3 class="menu__card__name" style="display:flex; justify-content:space-between; align-items:center;">Negroni <strong style="color:var(--color-warm); font-size:0.95rem;">S/. 25</strong></h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+          </article>
+
+          <article class="menu__card">
+            <h3 class="menu__card__name" style="display:flex; justify-content:space-between; align-items:center;">Apple Martini <strong style="color:var(--color-warm); font-size:0.95rem;">S/. 20</strong></h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+          </article>
+
+          <article class="menu__card">
+            <h3 class="menu__card__name" style="display:flex; justify-content:space-between; align-items:center;">Martini <strong style="color:var(--color-warm); font-size:0.95rem;">S/. 20</strong></h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+          </article>
+
+          <article class="menu__card">
+            <h3 class="menu__card__name" style="display:flex; justify-content:space-between; align-items:center;">Gin Tonic <strong style="color:var(--color-warm); font-size:0.95rem;">S/. 20</strong></h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+          </article>
+
+          <article class="menu__card">
+            <h3 class="menu__card__name" style="display:flex; justify-content:space-between; align-items:center;">Margarita Blue <strong style="color:var(--color-warm); font-size:0.95rem;">S/. 20</strong></h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+          </article>
+
+          <article class="menu__card">
+            <h3 class="menu__card__name" style="display:flex; justify-content:space-between; align-items:center;">Margarita Clásica <strong style="color:var(--color-warm); font-size:0.95rem;">S/. 20</strong></h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+          </article>
+
+          <article class="menu__card">
+            <h3 class="menu__card__name" style="display:flex; justify-content:space-between; align-items:center;">Mai Tai <strong style="color:var(--color-warm); font-size:0.95rem;">S/. 20</strong></h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+          </article>
+
+          <article class="menu__card">
+            <h3 class="menu__card__name" style="display:flex; justify-content:space-between; align-items:center;">Moscow Mule <strong style="color:var(--color-warm); font-size:0.95rem;">S/. 20</strong></h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+          </article>
+
+          <article class="menu__card">
+            <h3 class="menu__card__name" style="display:flex; justify-content:space-between; align-items:center;">Orgasmo Clásico <strong style="color:var(--color-warm); font-size:0.95rem;">S/. 20</strong></h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+          </article>
+
+          <!-- Destilados En Vaso (2oz) -->
+          <div style="grid-column:1/-1; padding-bottom:0.5rem; border-bottom:1px solid var(--border-gold-strong);">
+            <h3 style="font-family:var(--font-display); font-size:1.3rem; font-weight:700; color:var(--color-warm); letter-spacing:0.04em;">Destilados En Vaso (2oz)</h3>
+          </div>
+
+          <article class="menu__card">
+            <h3 class="menu__card__name" style="display:flex; justify-content:space-between; align-items:center;">Ron Flor De Caña 12 Años <strong style="color:var(--color-warm); font-size:0.95rem;">S/. 30</strong></h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+          </article>
+
+          <article class="menu__card">
+            <h3 class="menu__card__name" style="display:flex; justify-content:space-between; align-items:center;">Ron Diplomatico Añejado <strong style="color:var(--color-warm); font-size:0.95rem;">S/. 35</strong></h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+          </article>
+
+          <article class="menu__card">
+            <h3 class="menu__card__name" style="display:flex; justify-content:space-between; align-items:center;">Johnnie Walker Black Label <strong style="color:var(--color-warm); font-size:0.95rem;">S/. 20</strong></h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+          </article>
+
+          <article class="menu__card">
+            <h3 class="menu__card__name" style="display:flex; justify-content:space-between; align-items:center;">Jack Daniels N°7 <strong style="color:var(--color-warm); font-size:0.95rem;">S/. 20</strong></h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+          </article>
+
+          <article class="menu__card">
+            <h3 class="menu__card__name" style="display:flex; justify-content:space-between; align-items:center;">Whisky Chivas Regal 12 Años <strong style="color:var(--color-warm); font-size:0.95rem;">S/. 25</strong></h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+          </article>
+
+          <article class="menu__card">
+            <h3 class="menu__card__name" style="display:flex; justify-content:space-between; align-items:center;">Jagermeister <strong style="color:var(--color-warm); font-size:0.95rem;">S/. 20</strong></h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+          </article>
+
+          <article class="menu__card">
+            <h3 class="menu__card__name" style="display:flex; justify-content:space-between; align-items:center;">Tequila Herradura <strong style="color:var(--color-warm); font-size:0.95rem;">S/. 20</strong></h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+          </article>
+
+          <article class="menu__card">
+            <h3 class="menu__card__name" style="display:flex; justify-content:space-between; align-items:center;">Tequila Don Julio <strong style="color:var(--color-warm); font-size:0.95rem;">S/. 25</strong></h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+          </article>
+
+          <!-- Complementos -->
+          <div style="grid-column:1/-1; padding-bottom:0.5rem; border-bottom:1px solid var(--border-gold-strong);">
+            <h3 style="font-family:var(--font-display); font-size:1.3rem; font-weight:700; color:var(--color-warm); letter-spacing:0.04em;">Complementos</h3>
+          </div>
+
+          <article class="menu__card">
+            <h3 class="menu__card__name" style="display:flex; justify-content:space-between; align-items:center;">Pink Soda Mr Perkins <strong style="color:var(--color-warm); font-size:0.95rem;">S/. 10</strong></h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+          </article>
+
+          <article class="menu__card">
+            <h3 class="menu__card__name" style="display:flex; justify-content:space-between; align-items:center;">Agua Tónica Britvic (150 ml) <strong style="color:var(--color-warm); font-size:0.95rem;">S/. 10</strong></h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+          </article>
+
+          <article class="menu__card">
+            <h3 class="menu__card__name" style="display:flex; justify-content:space-between; align-items:center;">Ginger Ale O Beer Britvic (150 ml) <strong style="color:var(--color-warm); font-size:0.95rem;">S/. 10</strong></h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+          </article>
+
+          <article class="menu__card">
+            <h3 class="menu__card__name" style="display:flex; justify-content:space-between; align-items:center;">Red Bull <strong style="color:var(--color-warm); font-size:0.95rem;">S/. 15</strong></h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+          </article>
+
+          <!-- Cervezas -->
+          <div style="grid-column:1/-1; padding-bottom:0.5rem; border-bottom:1px solid var(--border-gold-strong);">
+            <h3 style="font-family:var(--font-display); font-size:1.3rem; font-weight:700; color:var(--color-warm); letter-spacing:0.04em;">Cervezas</h3>
+          </div>
+
+          <article class="menu__card menu__card--collapsible">
+            <h3 class="menu__card__name">Artesanales</h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+            <p class="menu__card__description">
+              · Dorcher (Chop De Barril 300ml) — <strong>S/. 12</strong><br>
+              · Wayayo (Chop De Barril 300ml) — <strong>S/. 12</strong>
+            </p>
+          </article>
+
+          <article class="menu__card menu__card--collapsible">
+            <h3 class="menu__card__name">Comerciales</h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+            <p class="menu__card__description">
+              · Pilsen 305ml — <strong>S/. 10</strong><br>
+              · Cuzqueña Trigo — <strong>S/. 15</strong><br>
+              · Corona 355ml — <strong>S/. 15</strong><br>
+              · Heineken 330ml — <strong>S/. 15</strong><br>
+              · Stella Artoise 330ml — <strong>S/. 18</strong>
+            </p>
+          </article>
+
+        </div>
+
+        <!-- ===== Grid: Postres ===== -->
+        <div class="menu__grid" data-grid="postres" role="tabpanel" style="display: none;">
+
+          <!-- Pastelería Artesanal -->
+          <div style="grid-column:1/-1; padding-bottom:0.5rem; border-bottom:1px solid var(--border-gold-strong);">
+            <h3 style="font-family:var(--font-display); font-size:1.3rem; font-weight:700; color:var(--color-warm); letter-spacing:0.04em;">Pastelería Artesanal</h3>
+          </div>
+
+          <article class="menu__card menu__card--with-img">
+            <div class="menu__card__img-wrap">
+              <img class="menu__card__img" src="assets/images/Torta%20Chocolate.jpg" alt="Torta De Chocolate Clásica" loading="lazy" />
+            </div>
+            <div class="menu__card__body">
+              <h3 class="menu__card__name">Torta De Chocolate Clásica</h3>
+              <div class="menu__card__divider" aria-hidden="true"></div>
+              <p class="menu__card__description">Bizcocho húmedo con ganache de chocolate negro — <strong>S/. 10</strong></p>
+            </div>
+          </article>
+
+          <article class="menu__card menu__card--with-img">
+            <div class="menu__card__img-wrap">
+              <img class="menu__card__img" src="assets/images/Torta%20Chocolate%20fresa.jpg" alt="Torta De Chocolate Con Fresa" loading="lazy" />
+            </div>
+            <div class="menu__card__body">
+              <h3 class="menu__card__name">Torta De Chocolate Con Fresa</h3>
+              <div class="menu__card__divider" aria-hidden="true"></div>
+              <p class="menu__card__description">Bizcocho de chocolate con ganache y fresas naturales — <strong>S/. 12</strong></p>
+            </div>
+          </article>
+
+          <article class="menu__card menu__card--with-img">
+            <div class="menu__card__img-wrap">
+              <img class="menu__card__img" src="assets/images/Torta%20chocolate%20lucuma.jpg" alt="Torta De Chocolate Con Lúcuma" loading="lazy" />
+            </div>
+            <div class="menu__card__body">
+              <h3 class="menu__card__name">Torta De Chocolate Con Lúcuma</h3>
+              <div class="menu__card__divider" aria-hidden="true"></div>
+              <p class="menu__card__description">Brownie con mousse de lúcuma y cobertura de chocolate — <strong>S/. 12</strong></p>
+            </div>
+          </article>
+
+          <article class="menu__card menu__card--with-img">
+            <div class="menu__card__img-wrap">
+              <img class="menu__card__img" src="assets/images/Cheescake.jpg" alt="Cheesecake Frutos Del Bosque" loading="lazy" />
+            </div>
+            <div class="menu__card__body">
+              <h3 class="menu__card__name">Cheesecake Frutos Del Bosque</h3>
+              <div class="menu__card__divider" aria-hidden="true"></div>
+              <p class="menu__card__description">Cheesecake horneado con coulis de frutos rojos y fresas naturales — <strong>S/. 15</strong></p>
+            </div>
+          </article>
+
+          <article class="menu__card menu__card--with-img">
+            <div class="menu__card__img-wrap">
+              <img class="menu__card__img" src="assets/images/Cheescake%20maracumango.jpg" alt="Cheesecake Maracumango" loading="lazy" />
+            </div>
+            <div class="menu__card__body">
+              <h3 class="menu__card__name">Cheesecake Maracumango</h3>
+              <div class="menu__card__divider" aria-hidden="true"></div>
+              <p class="menu__card__description">Cheesecake cremoso con cobertura de mango y maracuyá fresco — <strong>S/. 12</strong></p>
+            </div>
+          </article>
+
+          <article class="menu__card">
+            <h3 class="menu__card__name">Cheesecake Capuccino</h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+            <p class="menu__card__description">Cheesecake cremoso con esencia de capuccino — <strong>S/. 12</strong></p>
+          </article>
+
+          <article class="menu__card menu__card--with-img">
+            <div class="menu__card__img-wrap">
+              <img class="menu__card__img" src="assets/images/Acelga.jpg" alt="Pastel De Acelga" loading="lazy" />
+            </div>
+            <div class="menu__card__body">
+              <h3 class="menu__card__name">Pastel De Acelga</h3>
+              <div class="menu__card__divider" aria-hidden="true"></div>
+              <p class="menu__card__description"><strong>S/. 10</strong></p>
+            </div>
+          </article>
+
+          <article class="menu__card">
+            <h3 class="menu__card__name">Tarta De Manzana</h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+            <p class="menu__card__description">Masa quebrada con manzana caramelizada y canela — <strong>S/. 10</strong></p>
+          </article>
+
+          <article class="menu__card menu__card--with-img">
+            <div class="menu__card__img-wrap">
+              <img class="menu__card__img" src="assets/images/tres%20leches.jpg" alt="Torta De Tres Leches" loading="lazy" />
+            </div>
+            <div class="menu__card__body">
+              <h3 class="menu__card__name">Torta De Tres Leches</h3>
+              <div class="menu__card__divider" aria-hidden="true"></div>
+              <p class="menu__card__description">Bizcocho empapado en tres leches con crema chantilly y pistachos — <strong>S/. 15</strong></p>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- ===== Grid: Otros ===== -->
+        <div class="menu__grid" data-grid="otros" role="tabpanel" style="display: none;">
+          <article class="menu__card menu__card--with-img">
+            <div class="menu__card__img-wrap">
+              <img class="menu__card__img" src="assets/images/Hamburguesa%20carne.jpg" alt="Hamburguesa de Carne" loading="lazy" />
+            </div>
+            <div class="menu__card__body">
+              <h3 class="menu__card__name">Hamburguesa de Carne</h3>
+              <div class="menu__card__divider" aria-hidden="true"></div>
+              <p class="menu__card__description">Carne 100% de res, queso, lechuga, tomate, cebolla y salsa especial de la casa</p>
+            </div>
+          </article>
+          <article class="menu__card menu__card--with-img">
+            <div class="menu__card__img-wrap">
+              <img class="menu__card__img" src="assets/images/Hamburguesa%20pollo.jpg" alt="Hamburguesa de Pollo" loading="lazy" />
+            </div>
+            <div class="menu__card__body">
+              <h3 class="menu__card__name">Hamburguesa de Pollo</h3>
+              <div class="menu__card__divider" aria-hidden="true"></div>
+              <p class="menu__card__description">Pollo crispy extra crujiente, queso, lechuga, tomate y aioli de rocoto y limón</p>
+            </div>
+          </article>
+          <article class="menu__card menu__card--with-img">
+            <div class="menu__card__img-wrap">
+              <img class="menu__card__img" src="assets/images/Pizzas.jpg" alt="Pizzas Artesanales" loading="lazy" />
+            </div>
+            <div class="menu__card__body">
+              <h3 class="menu__card__name">Pizzas Artesanales</h3>
+              <div class="menu__card__divider" aria-hidden="true"></div>
+              <p class="menu__card__description">Masa artesanal al horno · Hawaiana · Americana · Peperoni</p>
+            </div>
+          </article>
+          <article class="menu__card menu__card--with-img">
+            <div class="menu__card__img-wrap">
+              <img class="menu__card__img" src="assets/images/Salchipapas.jpg" alt="Salchipapas" loading="lazy" />
+            </div>
+            <div class="menu__card__body">
+              <h3 class="menu__card__name">Salchipapas</h3>
+              <div class="menu__card__divider" aria-hidden="true"></div>
+              <p class="menu__card__description">Papas fritas con salchicha · Clásica · con Pollo Desmenuzado · con Chicharrón</p>
+            </div>
+          </article>
+          <article class="menu__card menu__card--with-img">
+            <div class="menu__card__img-wrap">
+              <img class="menu__card__img" src="assets/images/Teque%C3%B1os.jpg" alt="Tequeños" loading="lazy" />
+            </div>
+            <div class="menu__card__body">
+              <h3 class="menu__card__name">Tequeños</h3>
+              <div class="menu__card__divider" aria-hidden="true"></div>
+              <p class="menu__card__description">Rellenos fritos crujientes · Ají de Gallina · Mixto de Jamón y Queso · Lomo Saltado</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- ===== Grid: Menú del Día ===== -->
+        <div class="menu__grid menu__grid--diario" data-grid="diario" role="tabpanel" style="display: none;">
+
+          <!-- Lunes -->
+          <article class="menu__card menu__card--day">
+            <h3 class="menu__card__name menu__card__day-label">Lunes</h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+            <ul class="menu__card__daylist">
+              <li><em>Sopa:</em> Sopa de Morón</li>
+              <li style="margin-top:0.6rem;"><em>Platos de la Casa:</em></li>
+              <li>Lomo Saltado de Casa — <strong>S/. 25</strong><br>
+                <span style="font-size:0.78rem;opacity:0.6;line-height:1.7;">· Clásico 100gr · Fetuccini a la Huancaína<br>· Fetuccini al Pesto · Fetuccini a lo Alfredo</span>
+              </li>
+              <li>Pollo al Horno — <strong>S/. 20</strong><br>
+                <span style="font-size:0.78rem;opacity:0.6;line-height:1.7;">· Papas Fritas y Arroz · Ensalada Rusa y Arroz · Puré y Arroz</span>
+              </li>
+              <li style="margin-top:0.6rem;"><em>Plato del Día:</em></li>
+              <li>Arroz con Pollo — <strong>S/. 20</strong></li>
+              <li>Asado de Lengua con Puré — <strong>S/. 20</strong></li>
+              <li style="margin-top:0.6rem;"><em>Bebida:</em> Refresco de Hierbas</li>
+            </ul>
+          </article>
+
+          <!-- Martes -->
+          <article class="menu__card menu__card--day">
+            <h3 class="menu__card__name menu__card__day-label">Martes</h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+            <ul class="menu__card__daylist">
+              <li><em>Sopa:</em> Sopa de Casa</li>
+              <li style="margin-top:0.6rem;"><em>Platos de la Casa:</em></li>
+              <li>Lomo Saltado de Casa — <strong>S/. 25</strong><br>
+                <span style="font-size:0.78rem;opacity:0.6;line-height:1.7;">· Clásico 100gr · Fetuccini a la Huancaína<br>· Fetuccini al Pesto · Fetuccini a lo Alfredo</span>
+              </li>
+              <li>Pollo al Horno — <strong>S/. 20</strong><br>
+                <span style="font-size:0.78rem;opacity:0.6;line-height:1.7;">· Papas Fritas y Arroz · Ensalada Rusa y Arroz · Puré y Arroz</span>
+              </li>
+              <li style="margin-top:0.6rem;"><em>Plato del Día:</em></li>
+              <li>Tallarines Rojos con Pollo y Huancaína — <strong>S/. 20</strong></li>
+              <li>Rocoto Relleno con Pastel de Papa — <strong>S/. 20</strong></li>
+              <li style="margin-top:0.6rem;"><em>Bebida:</em> Refresco de Hierbas</li>
+            </ul>
+          </article>
+
+          <!-- Miércoles -->
+          <article class="menu__card menu__card--day">
+            <h3 class="menu__card__name menu__card__day-label">Miércoles</h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+            <ul class="menu__card__daylist">
+              <li><em>Sopa:</em> Aguadito</li>
+              <li style="margin-top:0.6rem;"><em>Platos de la Casa:</em></li>
+              <li>Lomo Saltado de Casa — <strong>S/. 25</strong><br>
+                <span style="font-size:0.78rem;opacity:0.6;line-height:1.7;">· Clásico 100gr · Fetuccini a la Huancaína<br>· Fetuccini al Pesto · Fetuccini a lo Alfredo</span>
+              </li>
+              <li>Pollo al Horno — <strong>S/. 20</strong><br>
+                <span style="font-size:0.78rem;opacity:0.6;line-height:1.7;">· Papas Fritas y Arroz · Ensalada Rusa y Arroz · Puré y Arroz</span>
+              </li>
+              <li style="margin-top:0.6rem;"><em>Plato del Día:</em></li>
+              <li>Arroz con Chancho — <strong>S/. 20</strong></li>
+              <li>Tallarines Rojos con Pollo y Huancaína — <strong>S/. 20</strong></li>
+              <li style="margin-top:0.6rem;"><em>Bebida:</em> Refresco de Hierbas</li>
+            </ul>
+          </article>
+
+          <!-- Jueves -->
+          <article class="menu__card menu__card--day">
+            <h3 class="menu__card__name menu__card__day-label">Jueves</h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+            <ul class="menu__card__daylist">
+              <li><em>Sopa:</em> Menestrón</li>
+              <li style="margin-top:0.6rem;"><em>Platos de la Casa:</em></li>
+              <li>Lomo Saltado de Casa — <strong>S/. 25</strong><br>
+                <span style="font-size:0.78rem;opacity:0.6;line-height:1.7;">· Clásico 100gr · Fetuccini a la Huancaína<br>· Fetuccini al Pesto · Fetuccini a lo Alfredo</span>
+              </li>
+              <li>Pollo al Horno — <strong>S/. 20</strong><br>
+                <span style="font-size:0.78rem;opacity:0.6;line-height:1.7;">· Papas Fritas y Arroz · Ensalada Rusa y Arroz · Puré y Arroz</span>
+              </li>
+              <li style="margin-top:0.6rem;"><em>Plato del Día:</em></li>
+              <li>Tallarines Verdes con Churrasco — <strong>S/. 20</strong></li>
+              <li>Mondonguito a la Italiana — <strong>S/. 20</strong></li>
+              <li style="margin-top:0.6rem;"><em>Bebida:</em> Refresco de Hierbas</li>
+            </ul>
+          </article>
+
+          <!-- Viernes -->
+          <article class="menu__card menu__card--day">
+            <h3 class="menu__card__name menu__card__day-label">Viernes</h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+            <ul class="menu__card__daylist">
+              <li><em>Sopa:</em> Sancochado</li>
+              <li style="margin-top:0.6rem;"><em>Platos de la Casa:</em></li>
+              <li>Lomo Saltado de Casa — <strong>S/. 25</strong><br>
+                <span style="font-size:0.78rem;opacity:0.6;line-height:1.7;">· Clásico 100gr · Fetuccini a la Huancaína<br>· Fetuccini al Pesto · Fetuccini a lo Alfredo</span>
+              </li>
+              <li>Pollo al Horno — <strong>S/. 20</strong><br>
+                <span style="font-size:0.78rem;opacity:0.6;line-height:1.7;">· Papas Fritas y Arroz · Ensalada Rusa y Arroz · Puré y Arroz</span>
+              </li>
+              <li style="margin-top:0.6rem;"><em>Plato del Día:</em></li>
+              <li>Ají de Gallina — <strong>S/. 20</strong></li>
+              <li>Tallarines Verdes con Churrasco — <strong>S/. 20</strong></li>
+              <li style="margin-top:0.6rem;"><em>Bebida:</em> Refresco de Hierbas</li>
+            </ul>
+          </article>
+
+          <!-- Sábado -->
+          <article class="menu__card menu__card--day">
+            <h3 class="menu__card__name menu__card__day-label">Sábado</h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+            <ul class="menu__card__daylist">
+              <li><em>Sopa:</em> Sopa a la Minuta</li>
+              <li style="margin-top:0.6rem;"><em>Platos de la Casa:</em></li>
+              <li>Lomo Saltado de Casa — <strong>S/. 25</strong><br>
+                <span style="font-size:0.78rem;opacity:0.6;line-height:1.7;">· Clásico 100gr · Fetuccini a la Huancaína<br>· Fetuccini al Pesto · Fetuccini a lo Alfredo</span>
+              </li>
+              <li>Pollo al Horno — <strong>S/. 20</strong><br>
+                <span style="font-size:0.78rem;opacity:0.6;line-height:1.7;">· Papas Fritas y Arroz · Ensalada Rusa y Arroz · Puré y Arroz</span>
+              </li>
+              <li style="margin-top:0.6rem;"><em>Plato del Día:</em></li>
+              <li>Tallarines Rojos con Pollo y Huancaína — <strong>S/. 20</strong></li>
+              <li>Seco a la Huachana — <strong>S/. 20</strong></li>
+              <li style="margin-top:0.6rem;"><em>Bebida:</em> Refresco de Hierbas</li>
+            </ul>
+          </article>
+
+          <!-- Domingo (centrado en columna 2) -->
+          <article class="menu__card menu__card--day" style="grid-column: 2;">
+            <h3 class="menu__card__name menu__card__day-label">Domingo</h3>
+            <div class="menu__card__divider" aria-hidden="true"></div>
+            <ul class="menu__card__daylist">
+              <li><em>Sopa:</em> Sancochado</li>
+              <li style="margin-top:0.6rem;"><em>Platos de la Casa:</em></li>
+              <li>Lomo Saltado de Casa — <strong>S/. 25</strong><br>
+                <span style="font-size:0.78rem;opacity:0.6;line-height:1.7;">· Clásico 100gr · Fetuccini a la Huancaína<br>· Fetuccini al Pesto · Fetuccini a lo Alfredo</span>
+              </li>
+              <li>Pollo al Horno — <strong>S/. 20</strong><br>
+                <span style="font-size:0.78rem;opacity:0.6;line-height:1.7;">· Papas Fritas y Arroz · Ensalada Rusa y Arroz · Puré y Arroz</span>
+              </li>
+              <li style="margin-top:0.6rem;"><em>Plato del Día:</em></li>
+              <li>Arroz con Chancho — <strong>S/. 20</strong></li>
+              <li>Tallarines Verdes con Churrasco — <strong>S/. 20</strong></li>
+              <li style="margin-top:0.6rem;"><em>Bebida:</em> Refresco de Hierbas</li>
+            </ul>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- Galería, Reservas y Contacto viven ahora en páginas propias:
+         galeria.html · reservas.html · contacto.html -->
+
+  </main>
+
+
+  <!-- ============================================================
+       FOOTER — dos columnas: marca/datos/navegación + mapa.
+       MAPA_PENDIENTE: al confirmar la dirección exacta, cambiar el
+       parámetro q= por "Café Colonial, <dirección>, Huancayo".
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+
+        <!-- Columna 1: footer -->
+        <div class="site-footer__info">
+          <img class="site-footer__logo" src="assets/images/logo-cafe-colonial.png" alt="Café Colonial" />
+          <p class="site-footer__tagline">El placer de sentirse como reyes</p>
+
+          <ul class="site-footer__list">
+            <li>Centro de Huancayo, Junín — Perú</li>
+            <li><a href="tel:+51901444336">+51 901 444 336</a></li>
+            <li>Abierto todos los días · 8:00 am – 1:00 am</li>
+            <li>Música en vivo cada noche</li>
+          </ul>
+
+          <nav class="site-footer__nav" aria-label="Navegación del pie de página">
+            <a href="#hero">Inicio</a>
+            <a href="#about">Nosotros</a>
+            <a href="#menu">Menú</a>
+            <a href="galeria.html">Galería</a>
+            <a href="reservas.html">Reservas</a>
+            <a href="contacto.html">Contacto</a>
+          </nav>
+
+          <p class="site-footer__copy">© 2026 Café Colonial — Huancayo, Perú. Todos los derechos reservados.</p>
+        </div>
+
+        <!-- Columna 2: mapa -->
+        <div class="site-footer__map">
+          <iframe
+            src="https://www.google.com/maps?q=Huancayo,Junin,Peru&output=embed"
+            title="Mapa de ubicación de Café Colonial en Huancayo"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen></iframe>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+       BOTÓN FLOTANTE DE WHATSAPP — presente en toda la página.
+       Ícono SVG embebido (sin imagen externa). Tooltip en desktop.
+       ============================================================ -->
+  <a class="whatsapp-float"
+     href="https://wa.me/51901444336?text=Hola%2C%20quiero%20reservar%20una%20mesa%20en%20Caf%C3%A9%20Colonial.%20Mi%20nombre%20es%20%5BNombre%5D%2C%20para%20%5BN%20personas%5D%20el%20%5Bfecha%5D%20a%20las%20%5Bhora%5D."
+     target="_blank" rel="noopener noreferrer"
+     aria-label="Reservar por WhatsApp">
+    <!-- Ícono oficial de WhatsApp (SVG embebido) -->
+    <svg class="whatsapp-float__icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.71.306 1.263.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.247-.694.247-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+    <span class="whatsapp-float__tooltip">Reservar por WhatsApp</span>
+  </a>
+
+
+  <!-- ============================================================
+       JAVASCRIPT — lógica de Navbar, Hero y botón flotante.
+       defer: no bloquea el render, se ejecuta tras parsear el DOM.
+       ============================================================ -->
+  <script src="js/main.js" defer></script>
+
+</body>
+</html>

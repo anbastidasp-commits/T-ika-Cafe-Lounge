@@ -1,0 +1,5 @@
+1:"$Sreact.fragment"
+2:I[39756,["/coqui-cafe/_next/static/chunks/26o5n10p6m2i-.js","/coqui-cafe/_next/static/chunks/14mrh2-p_w84d.js","/coqui-cafe/_next/static/chunks/2r11lx1-mki70.js","/coqui-cafe/_next/static/chunks/1sl-h36hh8a97.js"],"default"]
+3:I[37457,["/coqui-cafe/_next/static/chunks/26o5n10p6m2i-.js","/coqui-cafe/_next/static/chunks/14mrh2-p_w84d.js","/coqui-cafe/_next/static/chunks/2r11lx1-mki70.js","/coqui-cafe/_next/static/chunks/1sl-h36hh8a97.js"],"default"]
+4:[]
+0:{"rsc":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}]}]]}],"isPartial":false,"staleTime":300,"varyParams":"$W4","buildId":"TqGivKNswLC1IIIap5VhK"}

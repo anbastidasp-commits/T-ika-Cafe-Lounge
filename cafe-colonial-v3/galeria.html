@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Galería — Café Colonial | Huancayo</title>
+  <meta name="description" content="Recorre los ambientes, platos y momentos de Café Colonial en Huancayo. Galería de fotos del restaurante, café y bar de estilo colonial." />
+  <meta name="theme-color" content="#800000" />
+  <link rel="icon" type="image/png" href="assets/images/logo-2.png" />
+
+  <!-- Tipografías (mismas del index) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&family=Great+Vibes&display=swap" rel="stylesheet" />
+
+  <!-- Hojas de estilo: reset → variables → main (navbar/whatsapp) → pages -->
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+
+<body>
+
+  <!-- ============================================================
+       NAVBAR — idéntica al index; "Galería" marcada como activa.
+       ============================================================ -->
+  <header class="navbar" id="navbar">
+    <div class="navbar__inner">
+
+      <a href="index.html" class="navbar__brand" aria-label="Café Colonial — Inicio">
+        <img class="navbar__logo" src="assets/images/logo-cafe-colonial.png" alt="Café Colonial" />
+      </a>
+
+      <nav class="navbar__menu" id="navMenu" aria-label="Navegación principal">
+
+        <a class="navbar__link" href="index.html">
+          <svg class="navbar__link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          <span class="navbar__link-text">Inicio</span>
+        </a>
+
+        <a class="navbar__link" href="index.html#about">
+          <svg class="navbar__link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span class="navbar__link-text">Nosotros</span>
+        </a>
+
+        <a class="navbar__link" href="index.html#menu">
+          <svg class="navbar__link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/>
+            <path d="M7 2v20"/>
+            <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+          </svg>
+          <span class="navbar__link-text">Menú</span>
+        </a>
+
+        <a class="navbar__link is-active" href="galeria.html" aria-current="page">
+          <svg class="navbar__link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/>
+            <circle cx="9" cy="9" r="2"/>
+            <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+          </svg>
+          <span class="navbar__link-text">Galería</span>
+        </a>
+
+        <a class="navbar__link" href="reservas.html">
+          <svg class="navbar__link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 2v4"/><path d="M16 2v4"/>
+            <rect width="18" height="18" x="3" y="4" rx="2"/>
+            <path d="M3 10h18"/><path d="m9 16 2 2 4-4"/>
+          </svg>
+          <span class="navbar__link-text">Reservas</span>
+        </a>
+
+        <a class="navbar__link" href="contacto.html">
+          <svg class="navbar__link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span class="navbar__link-text">Contacto</span>
+        </a>
+
+      </nav>
+
+      <div class="navbar__actions">
+        <a class="navbar__phone" href="tel:+51901444336" aria-label="Llamar a Café Colonial">
+          +51 901 444 336
+        </a>
+        <a class="navbar__cta"
+           href="https://wa.me/51901444336?text=Hola%2C%20quiero%20reservar%20una%20mesa%20en%20Caf%C3%A9%20Colonial.%20Mi%20nombre%20es%20%5BNombre%5D%2C%20para%20%5BN%20personas%5D%20el%20%5Bfecha%5D%20a%20las%20%5Bhora%5D."
+           target="_blank" rel="noopener noreferrer">
+          Reservar
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+
+  <main>
+
+    <!-- ============================================================
+         PAGE HERO — banner parallax con título de la página.
+         IMAGEN_PENDIENTE: reemplazar por una foto panorámica del
+         local cuando exista (cambiar --page-hero-img).
+         ============================================================ -->
+    <section class="page-hero" style="background-image: url('assets/images/galeria-back.jpg');">
+      <div class="page-hero__content">
+        <p class="page-hero__eyebrow">Nuestros espacios y sabores</p>
+        <h1 class="page-hero__title">Galería</h1>
+        <p class="page-hero__subtitle">Un recorrido visual por Café Colonial</p>
+        <p class="page-hero__breadcrumb"><a href="index.html">Inicio</a> &nbsp;/&nbsp; Galería</p>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         LO MÁS DESTACADO — auto-slider infinito (marquee CSS puro).
+         Adaptación vanilla del componente "image-auto-slider": las
+         imágenes se duplican para un loop sin costuras (translateX -50%),
+         con máscara difuminada en los bordes y pausa al pasar el cursor.
+         ============================================================ -->
+    <section class="page-section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="section-head__eyebrow">Momentos que enamoran</span>
+          <span class="section-head__line" aria-hidden="true"></span>
+          <h2 class="section-head__title">Lo más destacado</h2>
+          <p class="section-head__sub">
+            Un desfile continuo de nuestros platos insignia y la coctelería
+            de la casa. Pasa el cursor por encima para detenerlo.
+          </p>
+        </div>
+      </div>
+
+      <!-- Pista a ancho completo para el efecto marquee -->
+      <div class="auto-slider" data-reveal>
+        <div class="auto-slider__track">
+          <figure class="auto-slider__item"><img src="assets/images/Lomo%20fino%20a%20la%20parrilla.jpg" alt="Lomo fino a la parrilla" loading="lazy"></figure>
+          <figure class="auto-slider__item"><img src="assets/images/D-chicharron.jpg" alt="Chicharrón Huanca" loading="lazy"></figure>
+          <figure class="auto-slider__item"><img src="assets/images/Cheescake.jpg" alt="Cheesecake frutos del bosque" loading="lazy"></figure>
+          <figure class="auto-slider__item"><img src="assets/images/Cafe%20mocca.jpg" alt="Café Moka de Chanchamayo" loading="lazy"></figure>
+          <figure class="auto-slider__item"><img src="assets/images/Pollo%20saltado.jpg" alt="Pollo saltado" loading="lazy"></figure>
+          <figure class="auto-slider__item"><img src="assets/images/Hamburguesa%20carne.jpg" alt="Hamburguesa de la casa" loading="lazy"></figure>
+          <figure class="auto-slider__item"><img src="assets/images/Torta%20Chocolate%20fresa.jpg" alt="Torta de chocolate con fresa" loading="lazy"></figure>
+          <figure class="auto-slider__item"><img src="assets/images/Teque%C3%B1os.jpg" alt="Tequeños" loading="lazy"></figure>
+          <figure class="auto-slider__item"><img src="assets/images/Chuleta%20a%20la%20plancha.jpg" alt="Chuleta de chancho a la plancha" loading="lazy"></figure>
+          <figure class="auto-slider__item"><img src="assets/images/Pizzas.jpg" alt="Pizzas artesanales" loading="lazy"></figure>
+          <figure class="auto-slider__item"><img src="assets/images/tres%20leches.jpg" alt="Torta tres leches" loading="lazy"></figure>
+          <figure class="auto-slider__item"><img src="assets/images/Mojito_Clasico.png" alt="Mojito clásico" loading="lazy"></figure>
+          <!-- Copia duplicada para el loop sin costuras -->
+          <figure class="auto-slider__item" aria-hidden="true"><img src="assets/images/Lomo%20fino%20a%20la%20parrilla.jpg" alt="" loading="lazy"></figure>
+          <figure class="auto-slider__item" aria-hidden="true"><img src="assets/images/D-chicharron.jpg" alt="" loading="lazy"></figure>
+          <figure class="auto-slider__item" aria-hidden="true"><img src="assets/images/Cheescake.jpg" alt="" loading="lazy"></figure>
+          <figure class="auto-slider__item" aria-hidden="true"><img src="assets/images/Cafe%20mocca.jpg" alt="" loading="lazy"></figure>
+          <figure class="auto-slider__item" aria-hidden="true"><img src="assets/images/Pollo%20saltado.jpg" alt="" loading="lazy"></figure>
+          <figure class="auto-slider__item" aria-hidden="true"><img src="assets/images/Hamburguesa%20carne.jpg" alt="" loading="lazy"></figure>
+          <figure class="auto-slider__item" aria-hidden="true"><img src="assets/images/Torta%20Chocolate%20fresa.jpg" alt="" loading="lazy"></figure>
+          <figure class="auto-slider__item" aria-hidden="true"><img src="assets/images/Teque%C3%B1os.jpg" alt="" loading="lazy"></figure>
+          <figure class="auto-slider__item" aria-hidden="true"><img src="assets/images/Chuleta%20a%20la%20plancha.jpg" alt="" loading="lazy"></figure>
+          <figure class="auto-slider__item" aria-hidden="true"><img src="assets/images/Pizzas.jpg" alt="" loading="lazy"></figure>
+          <figure class="auto-slider__item" aria-hidden="true"><img src="assets/images/tres%20leches.jpg" alt="" loading="lazy"></figure>
+          <figure class="auto-slider__item" aria-hidden="true"><img src="assets/images/Mojito_Clasico.png" alt="" loading="lazy"></figure>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         FRANJA PARALLAX — frase + CTA intermedio.
+         IMAGEN_PENDIENTE: cambiar --strip-img por una foto del
+         ambiente nocturno con música en vivo.
+         ============================================================ -->
+    <section class="parallax-strip" style="background-image: url('assets/images/Chuleta%20a%20la%20plancha.jpg');">
+      <div class="parallax-strip__content" data-reveal>
+        <p class="parallax-strip__quote">"Cada plato cuenta una historia"</p>
+        <p class="parallax-strip__text">Música en vivo cada noche · Café de Chanchamayo</p>
+        <a class="btn btn--gold" href="reservas.html">Reservar mesa</a>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         ESPACIOS — dos columnas: descripción general (izquierda)
+         + carrusel VERTICAL de imágenes (derecha, flechas en pages.js).
+         Los .img-slot marcan los espacios estratégicos donde irán
+         las fotos reales de cada ambiente del restaurante.
+         ============================================================ -->
+    <section class="page-section page-section--alt" id="espacios">
+      <div class="container">
+
+        <div class="section-head" data-reveal>
+          <span class="section-head__eyebrow">Vive el ambiente</span>
+          <span class="section-head__line" aria-hidden="true"></span>
+          <h2 class="section-head__title">Espacios</h2>
+        </div>
+
+        <div class="espacios__grid">
+
+          <!-- Columna izquierda: descripción general -->
+          <div class="espacios__text" data-reveal>
+            <h3 class="espacios__subtitle">Ambientes con historia,<br>pensados para ti</h3>
+            <p class="espacios__paragraph">
+              Café Colonial conserva la arquitectura señorial de antaño:
+              salones amplios de techos altos, una barra de madera donde
+              nace nuestra coctelería y rincones íntimos perfectos para
+              una cena a la luz tenue. Cada espacio fue pensado para que
+              te sientas como en casa… o mejor, como en palacio.
+            </p>
+
+            <ul class="espacios__list">
+              <li>
+                <span class="espacios__list-title">Salón principal</span>
+                <span class="espacios__list-sub">Mesas amplias frente al escenario de música en vivo</span>
+              </li>
+              <li>
+                <span class="espacios__list-title">Barra colonial</span>
+                <span class="espacios__list-sub">Coctelería de autor y café de Chanchamayo</span>
+              </li>
+              <li>
+                <span class="espacios__list-title">Rincones íntimos</span>
+                <span class="espacios__list-sub">Para cenas románticas y celebraciones pequeñas</span>
+              </li>
+              <li>
+                <span class="espacios__list-title">Área de eventos</span>
+                <span class="espacios__list-sub">Capacidad para más de 100 personas</span>
+              </li>
+            </ul>
+
+            <a class="btn btn--gold" href="reservas.html">Reserva tu espacio</a>
+          </div>
+
+          <!-- Columna derecha: carrusel vertical (espacios para fotos) -->
+          <div class="vcarousel" data-reveal>
+            <button class="vcarousel__arrow vcarousel__arrow--up" aria-label="Imagen anterior">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="18 15 12 9 6 15"></polyline>
+              </svg>
+            </button>
+
+            <div class="vcarousel__track">
+              <div class="vcarousel__slide">
+                <img src="assets/images/Cafe%20mocca.jpg" alt="Café Moka servido en mesa" loading="lazy" />
+              </div>
+              <div class="vcarousel__slide">
+                <img src="assets/images/Mojito_Clasico.png" alt="Coctelería de la barra colonial" loading="lazy" />
+              </div>
+              <div class="vcarousel__slide">
+                <img src="assets/images/Cheescake.jpg" alt="Postres artesanales de la casa" loading="lazy" />
+              </div>
+              <div class="vcarousel__slide">
+                <img src="assets/images/Lomo%20fino%20a%20la%20parrilla.jpg" alt="Lomo fino a la parrilla" loading="lazy" />
+              </div>
+            </div>
+
+            <button class="vcarousel__arrow vcarousel__arrow--down" aria-label="Imagen siguiente">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         NUESTRA COLECCIÓN — galería masonry; clic en cualquier foto
+         abre el lightbox. Los .img-slot marcan espacios estratégicos
+         para fotos del local (interior, terraza, eventos).
+         ============================================================ -->
+    <section class="page-section">
+      <div class="container">
+
+        <div class="section-head" data-reveal>
+          <span class="section-head__eyebrow">Sabores de casa</span>
+          <span class="section-head__line" aria-hidden="true"></span>
+          <h2 class="section-head__title">Nuestra colección</h2>
+          <p class="section-head__sub">Haz clic en cualquier imagen para verla a pantalla completa.</p>
+        </div>
+
+        <div class="masonry">
+          <figure class="masonry__item" data-reveal>
+            <img class="masonry__img" src="assets/images/D-Americano.jpg" alt="Desayuno Americano" loading="lazy" />
+            <figcaption class="masonry__label">Desayuno Americano</figcaption>
+          </figure>
+          <figure class="masonry__item" data-reveal>
+            <img class="masonry__img" src="assets/images/Torta%20Chocolate%20fresa.jpg" alt="Torta de chocolate con fresa" loading="lazy" />
+            <figcaption class="masonry__label">Torta de chocolate con fresa</figcaption>
+          </figure>
+          <figure class="masonry__item" data-reveal>
+            <img class="masonry__img" src="assets/images/Chuleta%20a%20la%20plancha.jpg" alt="Chuleta de chancho a la plancha" loading="lazy" />
+            <figcaption class="masonry__label">Chuleta a la plancha</figcaption>
+          </figure>
+          <figure class="masonry__item" data-reveal>
+            <img class="masonry__img" src="assets/images/Pollo%20saltado.jpg" alt="Pollo saltado" loading="lazy" />
+            <figcaption class="masonry__label">Pollo saltado</figcaption>
+          </figure>
+          <figure class="masonry__item" data-reveal>
+            <img class="masonry__img" src="assets/images/Cheescake%20maracumango.jpg" alt="Cheesecake maracumango" loading="lazy" />
+            <figcaption class="masonry__label">Cheesecake maracumango</figcaption>
+          </figure>
+          <figure class="masonry__item" data-reveal>
+            <img class="masonry__img" src="assets/images/Hamburguesa%20carne.jpg" alt="Hamburguesa de carne" loading="lazy" />
+            <figcaption class="masonry__label">Hamburguesa de la casa</figcaption>
+          </figure>
+          <figure class="masonry__item" data-reveal>
+            <img class="masonry__img" src="assets/images/Pisco_Sour_Clasico.png" alt="Pisco Sour de la casa" loading="lazy" />
+            <figcaption class="masonry__label">Pisco Sour de la casa</figcaption>
+          </figure>
+          <figure class="masonry__item" data-reveal>
+            <img class="masonry__img" src="assets/images/Snadwhich%20triple.jpg" alt="Sándwich triple" loading="lazy" />
+            <figcaption class="masonry__label">Sándwich triple</figcaption>
+          </figure>
+          <figure class="masonry__item" data-reveal>
+            <img class="masonry__img" src="assets/images/tres%20leches.jpg" alt="Torta tres leches" loading="lazy" />
+            <figcaption class="masonry__label">Torta tres leches</figcaption>
+          </figure>
+          <figure class="masonry__item" data-reveal>
+            <img class="masonry__img" src="assets/images/Tequeños.jpg" alt="Tequeños" loading="lazy" />
+            <figcaption class="masonry__label">Tequeños</figcaption>
+          </figure>
+          <figure class="masonry__item" data-reveal>
+            <img class="masonry__img" src="assets/images/Pizzas.jpg" alt="Pizzas artesanales" loading="lazy" />
+            <figcaption class="masonry__label">Pizzas artesanales</figcaption>
+          </figure>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         BANDA CTA FINAL — puente hacia Reservas y Contacto.
+         ============================================================ -->
+    <section class="cta-band">
+      <div class="container" data-reveal>
+        <h2 class="cta-band__title">¿Te gustó lo que viste?<br>Vive la experiencia en persona</h2>
+        <div class="cta-band__actions">
+          <a class="btn btn--gold" href="reservas.html">Reservar mesa</a>
+          <a class="btn btn--ghost" href="contacto.html">Cómo llegar</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- Lightbox (pages.js lo abre al hacer clic en una imagen) -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-label="Imagen ampliada">
+    <button class="lightbox__close" aria-label="Cerrar imagen">&times;</button>
+    <img class="lightbox__img" src="" alt="" />
+  </div>
+
+
+  <!-- Botón flotante de WhatsApp -->
+  <a class="whatsapp-float"
+     href="https://wa.me/51901444336?text=Hola%2C%20quiero%20reservar%20una%20mesa%20en%20Caf%C3%A9%20Colonial.%20Mi%20nombre%20es%20%5BNombre%5D%2C%20para%20%5BN%20personas%5D%20el%20%5Bfecha%5D%20a%20las%20%5Bhora%5D."
+     target="_blank" rel="noopener noreferrer"
+     aria-label="Reservar por WhatsApp">
+    <svg class="whatsapp-float__icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.71.306 1.263.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.247-.694.247-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+    <span class="whatsapp-float__tooltip">Reservar por WhatsApp</span>
+  </a>
+
+
+  <footer class="footer">
+    <p class="footer__text">
+      © 2026 Café Colonial — Huancayo, Perú ·
+      <a href="index.html">Inicio</a> ·
+      <a href="reservas.html">Reservas</a> ·
+      <a href="contacto.html">Contacto</a>
+    </p>
+  </footer>
+
+
+  <script src="js/main.js" defer></script>
+  <script src="js/pages.js" defer></script>
+
+</body>
+</html>

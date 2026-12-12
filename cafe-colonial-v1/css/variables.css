@@ -1,0 +1,78 @@
+/* ============================================================
+   VARIABLES.CSS — Café Colonial
+   Tokens de diseño: paleta de colores y tipografías.
+   Única fuente de verdad para colores. NUNCA hardcodear
+   valores de color fuera de este :root.
+   ============================================================ */
+
+:root {
+  /* -------- Fondos principales -------- */
+  --color-primary:    #800000;  /* Hero, headers de sección, navbar */
+  --color-secondary:  #633A2C;  /* Fondos alternos de sección, overlays */
+
+  /* -------- Acentos y acción -------- */
+  --color-accent:     #B8860B;  /* Botones CTA, highlights, bordes decorativos */
+  --color-warm:       #B8842C;  /* Hover states, detalles secundarios */
+
+  /* -------- Fondos claros -------- */
+  --color-cream:      #E0D6B8;  /* Fondos de sección clara, texto sobre oscuro */
+
+  /* -------- Texto -------- */
+  --color-text-light: #F5F0E8;  /* Texto sobre fondos oscuros */
+  --color-text-dark:  #1A0F0A;  /* Texto sobre fondos claros */
+
+  /* -------- Utilidades -------- */
+  --color-overlay:    rgba(26, 15, 10, 0.65); /* Overlay sobre imágenes */
+  --color-whatsapp:   #25D366;  /* Botón flotante WhatsApp */
+
+  /* Degradado cinematográfico del hero (estilo Zester): oscuro arriba
+     (legibilidad navbar) y abajo (flecha), más claro al centro. */
+  --gradient-overlay: linear-gradient(
+    180deg,
+    rgba(26, 15, 10, 0.78) 0%,
+    rgba(26, 15, 10, 0.45) 45%,
+    rgba(26, 15, 10, 0.88) 100%
+  );
+
+  /* -------- Fondos oscuros por sección (Sesión 2) --------
+     Profundidad progresiva: about (más claro) → menú (más oscuro)
+     → card (contraste sobre el menú). */
+  --color-bg-about: #120800;
+  --color-bg-menu:  #0D0500;
+  --color-bg-card:  #1A0A00;
+
+  /* Bordes dorados translúcidos (derivados de --color-warm rgb(184,132,44)) */
+  --border-gold-strong: rgba(184, 132, 44, 0.30); /* separadores de sección */
+  --border-gold:        rgba(184, 132, 44, 0.20); /* bordes de tabs y cards */
+  --border-gold-hover:  rgba(184, 132, 44, 0.60); /* hover de cards */
+
+  /* -------- Tipografías -------- */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'Lato', Arial, sans-serif;
+  --font-script:  'Great Vibes', 'Playfair Display', cursive; /* acentos manuscritos (estilo Zester) */
+
+  /* ============================================================
+     TOKENS DE APOYO (derivados — no son colores nuevos)
+     Sombras y RGBA de acento reutilizan los HEX de arriba.
+     Se declaran aquí para mantener consistencia y escalabilidad.
+     ============================================================ */
+
+  /* Capas (z-index) — escala centralizada para evitar conflictos */
+  --z-navbar:    1000;
+  --z-whatsapp:   999;
+  --z-hero-content: 2;
+  --z-hero-overlay: 1;
+
+  /* Sombras reutilizables (basadas en --color-accent / whatsapp) */
+  --shadow-cta:      0 4px 20px rgba(184, 134, 11, 0.4);
+  --shadow-whatsapp: 0 4px 20px rgba(37, 211, 102, 0.4);
+
+  /* Transiciones estándar */
+  --transition-fast: 300ms ease;
+  --transition-nav:  background 400ms ease;
+  --transition-reveal: opacity 1000ms ease, transform 1000ms ease;
+
+  /* Espaciados y medidas de layout */
+  --navbar-height: 72px;
+  --container-max: 1200px;
+}

@@ -1,0 +1,8 @@
+:HL["/ildaura/_next/static/chunks/3_1dy63j4sw2x.css","style"]
+:HL["/ildaura/_next/static/media/21ca8f3f56c22ca2-s.p.1cp9-4nby68jc.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/ildaura/images/manifesto-retrato.jpg","image"]
+:HL["/ildaura/images/journal-1.jpg","image"]
+:HL["/ildaura/images/journal-2.jpg","image"]
+:HL["/ildaura/images/journal-3.jpg","image"]
+:HL["/ildaura/images/journal-4.jpg","image"]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}},"staleTime":300,"buildId":"ragw06V-huJ51BDx8SgXY"}

@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T'ika Café Lounge — Café de día, cócteles de noche · Huancayo</title>
+<meta name="description" content="T'ika Café Lounge en Huancayo: desayunos, almuerzos, piqueos, cócteles y música en vivo frente al Parque Túpac Amaru. Sala y terraza con calefacción. Av. República del Uruguay 777.">
+<meta name="theme-color" content="#2A1A12">
+<meta property="og:title" content="T'ika Café Lounge — Huancayo">
+<meta property="og:description" content="Café de día. Cócteles de noche. Música en vivo frente al Parque Túpac Amaru.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1536935338788-846bb9981813?w=1200&q=80">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%232A1A12'/%3E%3Cpath d='M32 14c5 6 7 12 0 26-7-14-5-20 0-26z' fill='%23F2C230'/%3E%3Cpath d='M14 26c8 1 13 6 18 14-10 2-16-4-18-14zM50 26c-8 1-13 6-18 14 10 2 16-4 18-14z' fill='%23F2C230'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Caprasimo&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"T'ika Café Lounge","servesCuisine":["Café","Fusión","Cócteles"],"address":{"@type":"PostalAddress","streetAddress":"Av. República del Uruguay 777","addressLocality":"Huancayo","addressRegion":"Junín","postalCode":"12001","addressCountry":"PE"},"geo":{"@type":"GeoCoordinates","latitude":-12.0594784,"longitude":-75.2038949},"telephone":"+51999997950","email":"tikacafelounge@gmail.com","openingHours":"Mo-Su 11:00-24:00","aggregateRating":{"@type":"AggregateRating","ratingValue":"4.5","reviewCount":"46"},"sameAs":["https://www.instagram.com/tikacafelounge/","https://www.facebook.com/TikaCafeLounge/"]}
+</script>
+</head>
+<body>
+
+<!-- ============ LOADER ============ -->
+<div class="loader" aria-hidden="true">
+  <div class="loader__inner">
+    <svg class="lotus loader__lotus" viewBox="0 0 64 48"><use href="#lotus"/></svg>
+    <div class="loader__count mono"><span data-count>00</span>:00</div>
+  </div>
+  <svg class="loader__curve" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 0H1440V0C1100 120 340 120 0 0Z"/></svg>
+</div>
+
+<!-- SVG sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="lotus" viewBox="0 0 64 48">
+      <path d="M32 2c6 7 9 15 0 32-9-17-6-25 0-32z"/>
+      <path d="M14 12c9 2 15 9 18 22-12-1-18-9-18-22z" opacity=".9"/>
+      <path d="M50 12c-9 2-15 9-18 22 12-1 18-9 18-22z" opacity=".9"/>
+      <path d="M2 24c11-1 21 4 30 10-13 6-25 3-30-10z" opacity=".75"/>
+      <path d="M62 24c-11-1-21 4-30 10 13 6 25 3 30-10z" opacity=".75"/>
+      <path d="M8 40c8 4 40 4 48 0-6 6-42 6-48 0z" opacity=".6"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 16 16"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="arrow-ne" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="star" viewBox="0 0 16 16"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.5 3.8 13.8l1-4.6L1.3 6l4.7-.5z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ NAV ============ -->
+<header class="nav" data-nav>
+  <a href="#top" class="brand" aria-label="T'ika Café Lounge, inicio">
+    <span class="brand__mark"><svg class="lotus" viewBox="0 0 64 48"><use href="#lotus"/></svg></span>
+    <span class="brand__name">T'ika</span>
+  </a>
+  <div class="nav__right">
+    <a href="#celebra" class="pill pill--dark">Reservar <svg class="ico ico--y"><use href="#arrow"/></svg></a>
+    <button class="pill pill--menu" data-menu-btn aria-expanded="false" aria-controls="menu">
+      <span class="mono pill__label" data-menu-label>MENÚ</span>
+      <span class="burger"><i></i><i></i></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ MENU OVERLAY ============ -->
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu__blob"></div>
+  <div class="menu__panel">
+    <div class="menu__top">
+      <span class="status" data-status><i></i><span>Abierto · cierra 00:00</span></span>
+    </div>
+    <nav class="menu__links">
+      <a href="#top" data-menu-link><span>Inicio</span><svg class="ico"><use href="#arrow"/></svg></a>
+      <a href="#horario" data-menu-link><span>Un día en T'ika</span><svg class="ico"><use href="#arrow"/></svg></a>
+      <a href="#carta" data-menu-link><span>Carta</span><svg class="ico"><use href="#arrow"/></svg></a>
+      <a href="#barra" data-menu-link><span>La barra</span><svg class="ico"><use href="#arrow"/></svg></a>
+      <a href="#celebra" data-menu-link><span>Celebra</span><svg class="ico"><use href="#arrow"/></svg></a>
+      <a href="#visita" data-menu-link><span>Visítanos</span><svg class="ico"><use href="#arrow"/></svg></a>
+    </nav>
+    <a class="btn btn--yellow btn--block" href="https://wa.me/51999997950?text=Hola%20T'ika%2C%20quiero%20reservar%20una%20mesa" target="_blank" rel="noopener">Reservar por WhatsApp <svg class="ico"><use href="#arrow"/></svg></a>
+    <div class="menu__foot">
+      <span class="mono eyebrow-sm">VEN POR</span>
+      <p>Av. República del Uruguay 777, Huancayo</p>
+      <a href="tel:+51999997950" class="u-link">+51 999 997 950</a>
+    </div>
+  </div>
+</div>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero" data-hero>
+  <div class="hero__sticky">
+    <div class="hero__bg">
+      <img class="hero__bg-img hero__bg-day" src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1800&q=70" alt="">
+      <img class="hero__bg-img hero__bg-night" src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1800&q=70" alt="">
+      <div class="hero__tint"></div>
+    </div>
+
+    <h1 class="hero__title" aria-label="Café de día. Cócteles de noche.">
+      <span class="hero__row hero__row--top">
+        <span class="hero__word" data-hw="day"><span>Café</span></span>
+        <span class="hero__word" data-hw="night"><span>Cócteles</span></span>
+      </span>
+      <span class="hero__row hero__row--bottom">
+        <span class="hero__word" data-hw="day"><span>de día.</span></span>
+        <span class="hero__word" data-hw="night"><span>de noche.</span></span>
+      </span>
+    </h1>
+
+    <div class="hero__center">
+      <div class="hero__blob" data-hero-blob>
+        <img class="hero__img hero__img-day" src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=1000&q=80" alt="Latte con arte servido en T'ika">
+        <img class="hero__img hero__img-night" src="https://images.unsplash.com/photo-1536935338788-846bb9981813?w=1000&q=80" alt="Cóctel de frutos rojos de la barra de T'ika">
+      </div>
+    </div>
+
+    <div class="hero__info">
+      <div class="hero__info-left">
+        <span class="status status--dark" data-status><i></i><span>Abierto · cierra 00:00</span></span>
+        <p>Un café lounge frente al Parque Túpac Amaru. Desayunos y café de especialidad de día; piqueos, coctelería y música en vivo cuando cae la noche.</p>
+      </div>
+      <div class="hero__info-right">
+        <div class="ticket" data-ticket>
+          <div class="ticket__row"><b data-ticket-name>Cappuccino</b><b class="ticket__price" data-ticket-price>S/ 10</b></div>
+          <span class="mono" data-ticket-note>de la barra de café · 11:00</span>
+        </div>
+        <span class="mono hero__meta" data-ticket-meta>11:00 · 1 TAZA · HASTA MEDIANOCHE</span>
+        <div class="hero__btns">
+          <a href="#celebra" class="btn btn--ghost">Reservar <svg class="ico"><use href="#arrow"/></svg></a>
+          <a href="#carta" class="btn btn--dark">Ver la carta <svg class="ico ico--y"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TIMELINE / DRAG ============ -->
+<section class="section section--cream when" id="ahora">
+  <div class="wrap">
+    <span class="eyebrow" data-reveal><i></i><span data-when-eyebrow>11:00 — Hoy en T'ika</span></span>
+    <h2 class="h2 when__title" aria-live="polite">
+      <span class="line"><span>Ven a las <span data-when-time>19:30</span>.</span></span>
+      <span class="line"><span class="mark is-on" data-when-line>Abre la barra.</span></span>
+    </h2>
+    <p class="lead" data-reveal>Una casa, dos ritmos. Arrastra la línea a la hora en que vendrás y mira qué te espera en la mesa.</p>
+    <div class="when__cta" data-reveal>
+      <a href="#carta" class="btn btn--dark">Ver la carta completa <svg class="ico ico--y"><use href="#arrow"/></svg></a>
+      <span class="mono small-meta"><i class="dot-y"></i> abierto 11:00 – 00:00 · todos los días</span>
+    </div>
+
+    <div class="track" data-track>
+      <div class="track__line"><div class="track__fill" data-track-fill></div></div>
+      <button class="track__knob" data-track-knob aria-label="Elegir hora de llegada" role="slider" aria-valuemin="0" aria-valuemax="780" aria-valuenow="510"></button>
+      <div class="track__labels mono">
+        <span>11:00 abre</span><span>14:00 almuerzo</span><span>18:00 barra</span><span>00:00 cierra</span>
+      </div>
+      <div class="track__tip mono" data-track-tip>Llegas a las 19:30 · arrastra</div>
+    </div>
+
+    <div class="items" data-items>
+      <article class="item" data-from="660" data-to="780">
+        <div class="item__img"><img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?w=500&h=500&fit=crop&q=70" alt="Desayuno"></div>
+        <h3>Desayunos</h3><span class="mono item__state">en la mesa · hasta 13:00</span>
+      </article>
+      <article class="item" data-from="660" data-to="1440">
+        <div class="item__img"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500&h=500&fit=crop&q=70" alt="Café de especialidad"></div>
+        <h3>Café de especialidad</h3><span class="mono item__state">en la barra · todo el día</span>
+      </article>
+      <article class="item" data-from="780" data-to="1020">
+        <div class="item__img"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=500&h=500&fit=crop&q=70" alt="Almuerzos"></div>
+        <h3>Almuerzos</h3><span class="mono item__state">desde 13:00</span>
+      </article>
+      <article class="item" data-from="720" data-to="1440">
+        <div class="item__img"><img src="https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=500&h=500&fit=crop&q=70" alt="Piqueos"></div>
+        <h3>Piqueos para compartir</h3><span class="mono item__state">en la mesa · S/ 28+</span>
+      </article>
+      <article class="item" data-from="1080" data-to="1440">
+        <div class="item__img"><img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=500&h=500&fit=crop&q=70" alt="Cócteles"></div>
+        <h3>Coctelería de autor</h3><span class="mono item__state">desde 18:00</span>
+      </article>
+      <article class="item" data-from="1230" data-to="1440">
+        <div class="item__img"><img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=500&h=500&fit=crop&q=70" alt="Música en vivo"></div>
+        <h3>Música en vivo</h3><span class="mono item__state">noches · desde 20:30</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PINNED DAY ============ -->
+<section class="day" id="horario" data-day>
+  <div class="day__pin">
+    <div class="wrap">
+      <div class="day__head">
+        <div>
+          <span class="eyebrow"><i></i><span data-day-eyebrow>11:00 — Un día en T'ika</span></span>
+          <h2 class="h2">
+            <span class="line"><span>Abrimos a las once.</span></span>
+            <span class="line"><span class="mark">Cerramos con música.</span></span>
+          </h2>
+        </div>
+        <div class="clock-wrap">
+          <div class="clock" aria-hidden="true">
+            <div class="clock__num n12">12</div><div class="clock__num n3">3</div><div class="clock__num n6">6</div><div class="clock__num n9">9</div>
+            <div class="clock__ticks"></div>
+            <div class="clock__h" data-clock-h></div>
+            <div class="clock__m" data-clock-m></div>
+            <div class="clock__dot"></div>
+          </div>
+          <div class="clock__digital" data-clock-digital>11:00</div>
+          <div class="mono clock__step">PASO <span data-day-step>01</span> / 04</div>
+        </div>
+      </div>
+
+      <div class="steps" data-steps>
+        <div class="step is-active"><span class="mono">11:00</span><b>Se enciende la cafetera</b><i class="step__bar"><i></i></i></div>
+        <div class="step"><span class="mono">13:00</span><b>Almuerzos</b><i class="step__bar"><i></i></i></div>
+        <div class="step"><span class="mono">18:00</span><b>Piqueos y cócteles</b><i class="step__bar"><i></i></i></div>
+        <div class="step"><span class="mono">20:30</span><b>Música en vivo</b><i class="step__bar"><i></i></i></div>
+      </div>
+
+      <div class="day__body">
+        <div class="day__media">
+          <img class="is-active" src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1400&q=75" alt="Barista preparando café">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1400&q=75" alt="Platos de almuerzo">
+          <img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=1400&q=75" alt="Bartender sirviendo un cóctel">
+          <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=1400&q=75" alt="Música en vivo de noche">
+          <div class="note" data-note><span class="mono">NOTA DE LA BARRA</span><b data-note-text>Primer espresso a las 11:02</b></div>
+        </div>
+        <div class="day__text">
+          <article class="is-active"><span class="eyebrow-dot mono">11:00</span><h3>Se enciende la cafetera</h3><p>Desayunos completos, panes tostados y café de especialidad. La sala se llena de luz y la terraza mira al parque.</p></article>
+          <article><span class="eyebrow-dot mono">13:00</span><h3>Almuerzos</h3><p>Platos de fondo, hamburguesa parrillera y pastas para los más chicos. Atención rápida para volver a la oficina a tiempo.</p></article>
+          <article><span class="eyebrow-dot mono">18:00</span><h3>Piqueos y cócteles</h3><p>Se prende la calefacción, baja la luz y abre la barra: alitas con tres salsas, tablas para compartir y cócteles de la casa.</p></article>
+          <article><span class="eyebrow-dot mono">20:30</span><h3>Música en vivo</h3><p>Un dúo en vivo, volumen perfecto para conversar y canciones a pedido. Si es tu cumpleaños, avísanos: hay cortesía.</p></article>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CARTA ============ -->
+<section class="section section--cream carta" id="carta">
+  <div class="wrap">
+    <span class="eyebrow" data-reveal><i></i><span>13:00 — La carta</span></span>
+    <h2 class="h2">
+      <span class="line"><span>Carta corta.</span></span>
+      <span class="line"><span class="mark">Hecha con calma.</span></span>
+    </h2>
+    <div class="carta__intro" data-reveal>
+      <p class="lead">Desayunos, fondos, piqueos para compartir, café y coctelería. Precios en soles, incluyen IGV.</p>
+      <a href="https://wa.me/51999997950?text=Hola%20T'ika%2C%20%C2%BFme%20env%C3%ADan%20la%20carta%20completa%3F" target="_blank" rel="noopener" class="btn btn--ghost">Pedir carta completa <svg class="ico"><use href="#arrow"/></svg></a>
+    </div>
+
+    <div class="carta__grid">
+      <div class="carta__list-card" data-reveal>
+        <div class="tabs" role="tablist" data-tabs></div>
+        <ul class="menu-list" data-menu-list></ul>
+      </div>
+      <div class="carta__side" data-reveal>
+        <div class="plate"><div class="plate__ring"></div><img data-plate-img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?w=700&h=700&fit=crop&q=75" alt=""></div>
+        <div class="detail">
+          <div class="detail__row"><b class="mono" data-detail-name>—</b><b class="mono" data-detail-price>—</b></div>
+          <p data-detail-desc></p>
+          <div class="detail__tags"><span class="mono">IDEAL PARA</span><span data-detail-tags></span></div>
+          <a href="#celebra" class="mono u-link">RESERVA Y PÍDELO <svg class="ico"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LA BARRA (DARK) ============ -->
+<section class="barra" id="barra">
+  <div class="wrap">
+    <div class="barra__media" data-reveal>
+      <div class="barra__img barra__img--a"><img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=1400&q=75" alt="Cóctel servido en la barra"><span class="mono barra__cap"><i class="dot-y"></i> SHAKE · 12 SEGUNDOS · HIELO NUEVO</span></div>
+      <div class="barra__img barra__img--b"><img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=800&q=75" alt="Granos de café"></div>
+    </div>
+    <span class="eyebrow eyebrow--dark" data-reveal><i></i><span>18:00 — La barra</span></span>
+    <h2 class="h2 h2--light">
+      <span class="line"><span>Café en la mañana.</span></span>
+      <span class="line"><span class="y">Coctelería en la noche.</span></span>
+    </h2>
+    <div class="barra__intro" data-reveal>
+      <p class="lead lead--light">La misma barra, dos turnos. Espresso y métodos filtrados hasta la tarde; desde las seis, cócteles clásicos y de la casa — lo que más elogian nuestras reseñas.</p>
+      <a href="#celebra" class="btn btn--yellow">Reservar mesa <svg class="ico"><use href="#arrow"/></svg></a>
+    </div>
+
+    <div class="drinks">
+      <article class="drink" data-reveal>
+        <div class="drink__top"><h3>Pisco sour</h3><span class="price-tag mono">S/ 22</span></div>
+        <span class="mono drink__origin">PISCO QUEBRANTA · LIMÓN · CLARA</span>
+        <span class="mono drink__label">SABE A</span>
+        <ul class="chips"><li>Limón</li><li>Espuma</li><li>Amargo de angostura</li></ul>
+        <div class="meter"><span class="mono">INTENSIDAD</span><i style="--v:.62"></i><span class="mono">MEDIA</span></div>
+        <a href="#celebra" class="mono u-link">PÍDELO HOY <svg class="ico"><use href="#arrow"/></svg></a>
+      </article>
+      <article class="drink" data-reveal>
+        <div class="drink__top"><h3>Daiquiri de fresa</h3><span class="price-tag mono">S/ 24</span></div>
+        <span class="mono drink__origin">RON BLANCO · FRESA · LIMA</span>
+        <span class="mono drink__label">SABE A</span>
+        <ul class="chips"><li>Fresa</li><li>Lima</li><li>Hielo frappé</li></ul>
+        <div class="meter"><span class="mono">INTENSIDAD</span><i style="--v:.42"></i><span class="mono">SUAVE</span></div>
+        <a href="#celebra" class="mono u-link">PÍDELO HOY <svg class="ico"><use href="#arrow"/></svg></a>
+      </article>
+      <article class="drink" data-reveal>
+        <div class="drink__top"><h3>T'ika berry</h3><span class="price-tag mono">S/ 26</span></div>
+        <span class="mono drink__origin">COCTEL DE LA CASA · FRUTOS ROJOS</span>
+        <span class="mono drink__label">SABE A</span>
+        <ul class="chips"><li>Arándano</li><li>Naranja</li><li>Romero</li></ul>
+        <div class="meter"><span class="mono">INTENSIDAD</span><i style="--v:.55"></i><span class="mono">MEDIA</span></div>
+        <a href="#celebra" class="mono u-link">PÍDELO HOY <svg class="ico"><use href="#arrow"/></svg></a>
+      </article>
+      <article class="drink" data-reveal>
+        <div class="drink__top"><h3>Cappuccino</h3><span class="price-tag mono">S/ 10</span></div>
+        <span class="mono drink__origin">CAFÉ PERUANO · LECHE TEXTURIZADA</span>
+        <span class="mono drink__label">SABE A</span>
+        <ul class="chips"><li>Cacao</li><li>Caramelo</li><li>Avellana</li></ul>
+        <div class="meter"><span class="mono">TUESTE</span><i style="--v:.5"></i><span class="mono">MEDIO</span></div>
+        <a href="#celebra" class="mono u-link">PÍDELO HOY <svg class="ico"><use href="#arrow"/></svg></a>
+      </article>
+    </div>
+
+    <div class="calc" data-reveal>
+      <div class="calc__head">
+        <div><h3>Arma tu mesa</h3><p>Cuánto pedir para cuántos.</p></div>
+        <div class="calc__slider">
+          <div class="mono calc__labels"><span>PERSONAS</span><span><b data-calc-n>4</b> PERSONAS</span></div>
+          <div class="calc__icons" data-calc-icons></div>
+          <input type="range" min="2" max="12" value="4" step="1" data-calc aria-label="Número de personas">
+        </div>
+      </div>
+      <div class="calc__out">
+        <div><b data-calc-a>2</b><span class="mono">PIQUEOS</span></div>
+        <div><b data-calc-b>8</b><span class="mono">CÓCTELES</span></div>
+        <div><b data-calc-c>S/ 200</b><span class="mono">APROX. MESA</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CELEBRA ============ -->
+<section class="section section--cream celebra" id="celebra">
+  <div class="wrap celebra__grid">
+    <div>
+      <span class="eyebrow" data-reveal><i></i><span>20:30 — Celebraciones</span></span>
+      <h2 class="h2">
+        <span class="line"><span>Dinos la fecha.</span></span>
+        <span class="line"><span class="mark">Ponemos la mesa.</span></span>
+      </h2>
+      <p class="lead" data-reveal>Cumpleaños, aniversarios, after office o la reunión de los viernes. Te guardamos sala o terraza y la música hace el resto.</p>
+      <span class="mono eyebrow-sm" data-reveal>OCASIONES</span>
+      <ul class="occasions" data-reveal>
+        <li><b>Cumpleaños</b><span class="mono">cortesía para el cumpleañero</span><svg class="ico"><use href="#arrow"/></svg></li>
+        <li><b>Aniversario</b><span class="mono">mesa en terraza · para dos</span><svg class="ico"><use href="#arrow"/></svg></li>
+        <li><b>After office</b><span class="mono">piqueos + cócteles · grupos</span><svg class="ico"><use href="#arrow"/></svg></li>
+        <li><b>Reunión familiar</b><span class="mono">menú para niños · accesible</span><svg class="ico"><use href="#arrow"/></svg></li>
+      </ul>
+    </div>
+    <div class="celebra__right">
+      <div class="celebra__photo" data-reveal>
+        <span class="flag mono">¡Feliz cumple!</span>
+        <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=900&q=75" alt="Cócteles para celebrar">
+      </div>
+      <form class="builder" data-builder data-reveal>
+        <span class="mono eyebrow-sm">ARMA TU RESERVA</span>
+        <fieldset><legend class="mono">OCASIÓN</legend>
+          <div class="seg" data-seg="ocasion"><button type="button" class="is-on">Cumpleaños</button><button type="button">Aniversario</button><button type="button">After office</button><button type="button">Solo porque sí</button></div>
+        </fieldset>
+        <fieldset><legend class="mono">PERSONAS</legend>
+          <div class="seg" data-seg="personas"><button type="button">2</button><button type="button" class="is-on">3 – 6</button><button type="button">7 – 12</button><button type="button">13+</button></div>
+        </fieldset>
+        <fieldset><legend class="mono">AMBIENTE</legend>
+          <div class="seg" data-seg="ambiente"><button type="button" class="is-on">Sala</button><button type="button">Terraza</button><button type="button">Lo que haya</button></div>
+        </fieldset>
+        <div class="builder__row">
+          <label><span class="mono">FECHA</span><input type="date" data-b-date></label>
+          <label><span class="mono">HORA</span><input type="time" value="20:00" data-b-time></label>
+        </div>
+        <label class="builder__msg"><span class="mono">A NOMBRE DE <em data-b-left>30 letras</em></span><input type="text" maxlength="30" placeholder="Tu nombre" data-b-name></label>
+        <div class="builder__foot">
+          <div><span class="mono">TU RESERVA</span><b data-b-summary>Cumpleaños · 3 – 6</b><span class="mono small-meta">Confirmamos por WhatsApp · sin costo</span></div>
+          <button type="submit" class="btn btn--yellow">Reservar <svg class="ico"><use href="#arrow"/></svg></button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NUMBERS (YELLOW) ============ -->
+<section class="numbers" data-numbers>
+  <div class="wrap">
+    <span class="eyebrow eyebrow--ink" data-reveal><i></i><span>22:00 — En números</span></span>
+    <h2 class="h2">
+      <span class="line"><span>Contado cada</span></span>
+      <span class="line"><span class="u-under">noche.</span></span>
+    </h2>
+    <p class="lead lead--ink" data-reveal>Una casa, dos ambientes, abierta trece horas al día. Los números que nos importan antes de abrir la puerta.</p>
+    <div class="num-grid">
+      <div class="num"><b><span data-count-to="4.5" data-dec="1">0</span></b><span class="mono">ESTRELLAS EN GOOGLE</span><img class="float f1" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=200&h=200&fit=crop" alt=""></div>
+      <div class="num"><b><span data-count-to="13">0</span> h</b><span class="mono">ABIERTOS CADA DÍA</span><img class="float f2" src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=200&h=200&fit=crop" alt=""></div>
+      <div class="num"><b><span data-count-to="2">0</span></b><span class="mono">AMBIENTES · SALA Y TERRAZA</span><img class="float f3" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=200&h=200&fit=crop" alt=""></div>
+      <div class="num"><b><span data-count-to="0">0</span></b><span class="mono">NOCHES DE FRÍO · HAY CALEFACCIÓN</span><img class="float f4" src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=200&h=200&fit=crop" alt=""></div>
+    </div>
+    <div class="num-foot mono"><span>11:00 · ABRE LA CAFETERA</span><span>00:00 · ÚLTIMA CANCIÓN</span></div>
+  </div>
+</section>
+
+<!-- ============ VISITA ============ -->
+<section class="section section--paper visita" id="visita">
+  <div class="wrap">
+    <span class="eyebrow" data-reveal><i></i><span>Ven a vernos</span></span>
+    <h2 class="h2">
+      <span class="line"><span>Una casa.</span></span>
+      <span class="line"><span class="mark">Dos ambientes.</span></span>
+    </h2>
+    <div class="carta__intro" data-reveal>
+      <p class="lead">Frente al Parque Túpac Amaru, en el edificio del BCP San Carlos. Hay espacio para dejar tu moto o bici.</p>
+      <a href="https://www.google.com/maps/place/T'ika+Caf%C3%A9+Lounge/@-12.0594784,-75.2038949,17z" target="_blank" rel="noopener" class="btn btn--ghost">Abrir en Google Maps <svg class="ico"><use href="#arrow-ne"/></svg></a>
+    </div>
+
+    <div class="map" data-reveal>
+      <svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="1200" height="300" fill="#EFE5D3"/>
+        <g stroke="#FFFDF8" stroke-width="14" fill="none">
+          <path d="M-20 80 L1220 40"/><path d="M-20 210 L1220 250"/><path d="M180 -20 L240 320"/><path d="M460 -20 L420 320"/><path d="M760 -20 L820 320"/><path d="M1020 -20 L980 320"/><path d="M-20 150 L1220 140"/>
+        </g>
+        <g fill="#E3D6BF"><rect x="60" y="100" width="70" height="28" rx="4"/><rect x="290" y="96" width="90" height="30" rx="4"/><rect x="520" y="170" width="160" height="38" rx="4"/><rect x="880" y="90" width="80" height="26" rx="4"/><rect x="1060" y="180" width="90" height="34" rx="4"/></g>
+        <rect x="250" y="160" width="160" height="70" rx="10" fill="#CFDDB4"/>
+        <text x="330" y="200" text-anchor="middle" font-family="Courier Prime" font-size="13" fill="#6b7a4f">PARQUE TÚPAC AMARU</text>
+        <path d="M-20 260 C 200 200, 400 290, 640 230 S 1000 180, 1220 220" stroke="#F2C230" stroke-width="16" fill="none" opacity=".75" class="map__road"/>
+      </svg>
+      <div class="map__pin"><svg class="lotus" viewBox="0 0 64 48"><use href="#lotus"/></svg><span class="mono">T'IKA</span></div>
+    </div>
+
+    <div class="shop">
+      <div class="shop__img" data-reveal>
+        <span class="shop__num">1</span>
+        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1200&q=75" alt="Sala de T'ika Café Lounge">
+      </div>
+      <div class="shop__body" data-reveal>
+        <span class="status" data-status><i></i><span>Abierto · cierra 00:00</span></span>
+        <h3>Parque Túpac Amaru</h3>
+        <p>Sala con calefacción y terraza con vista al parque. Lunes a domingo, de 11:00 a 00:00.</p>
+        <span class="mono addr">Av. República del Uruguay 777, Huancayo 12001</span>
+        <ul class="chips chips--light"><li>Sala + terraza</li><li>Calefacción</li><li>Música en vivo</li><li>Accesible</li><li>Delivery y para llevar</li></ul>
+        <a href="tel:+51999997950" class="mono phone">+51 999 997 950</a>
+        <div class="shop__actions">
+          <a href="https://www.google.com/maps/dir/?api=1&destination=-12.0594784,-75.2038949" target="_blank" rel="noopener" class="u-link">Cómo llegar <svg class="ico"><use href="#arrow-ne"/></svg></a>
+          <a href="https://wa.me/51999997950" target="_blank" rel="noopener" class="btn btn--dark btn--sm">WhatsApp <svg class="ico ico--y"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESEÑAS ============ -->
+<section class="section section--cream reviews">
+  <div class="wrap">
+    <span class="eyebrow" data-reveal><i></i><span>Lo que dicen</span></span>
+    <h2 class="h2">
+      <span class="line"><span>Notas que dejaron</span></span>
+      <span class="line"><span class="mark">en la mesa.</span></span>
+    </h2>
+    <p class="lead" data-reveal>Nadie las pidió. Las escribieron en Google después de la segunda ronda.</p>
+    <p class="mono small-meta rating" data-reveal><span class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span> 4.5 en Google · 46 reseñas · 4.4 en Facebook</p>
+  </div>
+  <div class="notes" data-notes>
+    <div class="notes__track" data-notes-track>
+      <article class="noteCard" style="--r:-2deg">
+        <div class="noteCard__top"><span class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span><span class="mono">GOOGLE</span></div>
+        <p>“Excelente comida, excelente atención. Las salsas de sus alitas me gustaron y sus bebidas, muy deliciosas.”</p>
+        <b class="mono">Fiorella A.</b><span class="mono who">Cliente frecuente</span>
+        <div class="noteCard__order"><span class="mono">PIDIÓ</span><span class="mono">Alitas + cóctel</span></div>
+      </article>
+      <article class="noteCard" style="--r:1.5deg">
+        <div class="noteCard__top"><span class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span><span class="mono">GOOGLE</span></div>
+        <p>“Local muy bien decorado. Piqueos muy buenos, cócteles deliciosos y un dúo con música muy bien escogida.”</p>
+        <b class="mono">Helen P.</b><span class="mono who">Local Guide</span>
+        <div class="noteCard__order"><span class="mono">PIDIÓ</span><span class="mono">Piqueos + cócteles</span></div>
+      </article>
+      <article class="noteCard" style="--r:-1deg">
+        <div class="noteCard__top"><span class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span><span class="mono">GOOGLE</span></div>
+        <p>“Todo muy bonito, platos buenísimos, ¡hasta mi cumple me celebraron! Me encantó su Alfredito para mis niños.”</p>
+        <b class="mono">Frank D.</b><span class="mono who">Celebró su cumpleaños</span>
+        <div class="noteCard__order"><span class="mono">PIDIÓ</span><span class="mono">Cena familiar</span></div>
+      </article>
+      <article class="noteCard" style="--r:2deg">
+        <div class="noteCard__top"><span class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span><span class="mono">GOOGLE</span></div>
+        <p>“Dos ambientes, sala y terraza, sofisticados y cómodos, con calefacción. Las bebidas, exquisitas de principio a fin.”</p>
+        <b class="mono">Isacely</b><span class="mono who">Local Guide</span>
+        <div class="noteCard__order"><span class="mono">PIDIÓ</span><span class="mono">Cócteles de la casa</span></div>
+      </article>
+      <article class="noteCard" style="--r:-1.5deg">
+        <div class="noteCard__top"><span class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span><span class="mono">GOOGLE</span></div>
+        <p>“Súper cómodo y ambientado para distraerse de la rutina. Amplia variedad, atención rápida y personal amable.”</p>
+        <b class="mono">Marck A.</b><span class="mono who">Huancayo</span>
+        <div class="noteCard__order"><span class="mono">PIDIÓ</span><span class="mono">Café + postre</span></div>
+      </article>
+      <article class="noteCard" style="--r:1deg">
+        <div class="noteCard__top"><span class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span><span class="mono">GOOGLE</span></div>
+        <p>“Al lado del parque, dan cortesía por cumpleaños y lo mejor: música en vivo que complace los pedidos.”</p>
+        <b class="mono">Ana Cecilia M.</b><span class="mono who">Vecina del parque</span>
+        <div class="noteCard__order"><span class="mono">PIDIÓ</span><span class="mono">Cena + canción</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section section--cream faq">
+  <div class="wrap faq__grid">
+    <div class="faq__left">
+      <span class="eyebrow" data-reveal><i></i><span>Bueno saber</span></span>
+      <h2 class="h2">
+        <span class="line"><span>Antes de que</span></span>
+        <span class="line"><span class="mark">vengas.</span></span>
+      </h2>
+      <p class="lead" data-reveal>Las respuestas cortas. Para todo lo demás, escríbenos.</p>
+      <a class="ticketNote" href="https://wa.me/51999997950" target="_blank" rel="noopener" data-reveal><span class="mono">¿OTRA DUDA?</span><b class="mono u-link">Escríbenos por WhatsApp</b></a>
+    </div>
+    <div>
+      <div class="tabs tabs--faq" data-faq-tabs>
+        <button class="is-on" data-f="all">Todas <sup>6</sup></button><button data-f="reservas">Reservas <sup>2</sup></button><button data-f="carta">Carta <sup>2</sup></button><button data-f="local">Local <sup>2</sup></button>
+      </div>
+      <div class="acc" data-acc>
+        <details data-cat="reservas" open><summary><span>¿Puedo reservar mesa?</span><span class="mono acc__cat">RESERVAS</span><i class="acc__ico"></i></summary><p>Sí. Escríbenos por WhatsApp al +51 999 997 950 con la fecha, hora y número de personas. Para grupos grandes, mejor con un día de anticipación.</p></details>
+        <details data-cat="reservas"><summary><span>¿Celebran cumpleaños?</span><span class="mono acc__cat">RESERVAS</span><i class="acc__ico"></i></summary><p>Sí, y el cumpleañero recibe una cortesía. Cuéntanos al reservar y preparamos la mesa.</p></details>
+        <details data-cat="carta"><summary><span>¿Hay opciones para niños?</span><span class="mono acc__cat">CARTA</span><i class="acc__ico"></i></summary><p>Sí, tenemos platos pensados para los más chicos, como nuestro fettuccine Alfredo.</p></details>
+        <details data-cat="carta"><summary><span>¿Hacen delivery o para llevar?</span><span class="mono acc__cat">CARTA</span><i class="acc__ico"></i></summary><p>Sí, puedes pedir para llevar o por delivery. Escríbenos por WhatsApp para coordinar tu pedido.</p></details>
+        <details data-cat="local"><summary><span>¿Qué días hay música en vivo?</span><span class="mono acc__cat">LOCAL</span><i class="acc__ico"></i></summary><p>Tenemos noches con música en vivo y aceptamos pedidos de canciones. Publicamos la agenda de la semana en nuestro Instagram @tikacafelounge.</p></details>
+        <details data-cat="local"><summary><span>¿El local es accesible?</span><span class="mono acc__cat">LOCAL</span><i class="acc__ico"></i></summary><p>Sí, el local tiene acceso para sillas de ruedas y espacio para estacionar motos y bicicletas.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <span class="brand brand--light"><span class="brand__mark"><svg class="lotus" viewBox="0 0 64 48"><use href="#lotus"/></svg></span><span class="brand__name">T'ika</span></span>
+        <p>T'ika significa flor en quechua. Un café lounge en Huancayo donde el día empieza con café y termina con música.</p>
+        <a href="https://wa.me/51999997950?text=Hola%20T'ika%2C%20quiero%20reservar%20una%20mesa" target="_blank" rel="noopener" class="btn btn--yellow">Reservar por WhatsApp <svg class="ico"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="footer__cols">
+        <div><span class="mono">COME Y BEBE</span><a href="#carta">Carta</a><a href="#ahora">Desayunos</a><a href="#barra">Cócteles</a><a href="#barra">Café</a><a href="#celebra">Celebraciones</a></div>
+        <div><span class="mono">VISITA</span><a href="#visita">Parque Túpac Amaru <em class="mono" data-status-mini>· ABIERTO</em></a><a href="#visita">Sala y terraza</a><a href="#horario">Horario</a></div>
+        <div><span class="mono">T'IKA</span><a href="https://www.instagram.com/tikacafelounge/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/TikaCafeLounge/" target="_blank" rel="noopener">Facebook</a><a href="https://wa.me/51999997950" target="_blank" rel="noopener">WhatsApp</a></div>
+        <div><span class="mono">HORARIO</span><a href="#horario">Lun – Dom</a><a href="#horario">11:00 – 00:00</a></div>
+      </div>
+    </div>
+    <div class="footer__bar mono">
+      <span>Av. República del Uruguay 777, Huancayo</span>
+      <a href="tel:+51999997950">+51 999 997 950</a>
+      <a href="mailto:tikacafelounge@gmail.com">tikacafelounge@gmail.com</a>
+      <span class="footer__social"><a href="https://www.instagram.com/tikacafelounge/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/TikaCafeLounge/" target="_blank" rel="noopener">Facebook</a></span>
+    </div>
+    <div class="wordmark" data-wordmark>
+      <span class="mono wordmark__hint">ANDA, DALE UN MORDISCO ↓</span>
+      <svg viewBox="0 0 1000 300" aria-label="T'ika">
+        <defs><mask id="bites" maskUnits="userSpaceOnUse"><rect width="1000" height="300" fill="#fff"/><g data-bites></g></mask></defs>
+        <text x="500" y="262" text-anchor="middle" mask="url(#bites)" class="wordmark__text">T'ika</text>
+      </svg>
+    </div>
+    <div class="footer__legal mono">
+      <span>© 2026 T'ika Café Lounge. Todos los derechos reservados.</span>
+      <span>Café de día. Cócteles de noche.</span>
+      <button class="btn btn--light btn--sm" data-top>Volver arriba ↑</button>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

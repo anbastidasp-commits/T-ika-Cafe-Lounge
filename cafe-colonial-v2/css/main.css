@@ -1,0 +1,1042 @@
+/* ============================================================
+   MAIN.CSS — Café Colonial
+   Mobile-first. Solo contiene estilos de:
+     1. Base / layout global
+     2. Navbar
+     3. Hero
+     4. Botón flotante de WhatsApp
+   Las demás secciones se estilarán en sesiones posteriores.
+   ============================================================ */
+
+
+/* ============================================================
+   1. BASE / LAYOUT GLOBAL
+   ============================================================ */
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  color: var(--color-text-light);
+  background-color: var(--color-text-dark);
+}
+
+/* Contenedor centrado reutilizable */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: 1.25rem; /* 20px */
+}
+
+/* Utilidad: bloquear scroll del body cuando el menú móvil está abierto */
+body.no-scroll {
+  overflow: hidden;
+}
+
+
+/* ============================================================
+   2. NAVBAR
+   - Fija, transparente sobre el hero.
+   - Al scrollear > 80px obtiene fondo (clase .navbar--scrolled vía JS).
+   - Mobile: menú hamburguesa con toggle de clase.
+   ============================================================ */
+.navbar {
+  position: fixed;
+  inset: 0 0 auto 0;          /* top:0; left:0; right:0 */
+  z-index: var(--z-navbar);
+  height: var(--navbar-height);
+  display: flex;
+  align-items: center;
+  background-color: transparent;
+  transition: var(--transition-nav);
+}
+
+/* Estado al hacer scroll (añadido por JS): sin color sólido —
+   solo blur tipo "vidrio esmerilado" con un tinte mínimo para
+   mantener legible el texto sobre cualquier sección. */
+.navbar--scrolled {
+  background-color: rgba(26, 15, 10, 0.25);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-gold);
+}
+
+.navbar__inner {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* --- Logo / marca --- */
+.navbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Logo de marca (PNG con fondo transparente) */
+.navbar__logo {
+  height: 46px;
+  width: auto;
+}
+
+/* --- Menú "tubelight" (adaptación vanilla del componente React) ---
+   Píldora flotante con blur + borde dorado. Mobile-first: fija al
+   fondo de la pantalla con íconos; en desktop sube al centro de la
+   navbar y muestra texto (ver media query). Sin hamburguesa. */
+.navbar__menu {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--z-navbar);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  background-color: rgba(26, 15, 10, 0.55);
+  border: 1px solid var(--border-gold);
+  border-radius: 999px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(26, 15, 10, 0.45);
+}
+
+/* Link-píldora: ícono en móvil, texto en desktop */
+.navbar__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 13px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  color: rgba(224, 214, 184, 0.8); /* --color-cream al 80% */
+  border-radius: 999px;
+  transition: color var(--transition-fast),
+              background-color var(--transition-fast);
+}
+
+.navbar__link-icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* El texto solo se muestra en desktop (media query) */
+.navbar__link-text {
+  display: none;
+}
+
+.navbar__link:hover,
+.navbar__link:focus-visible {
+  color: var(--color-accent);
+}
+
+/* Ítem activo (scrollspy JS): fondo dorado tenue + lámpara superior */
+.navbar__link.is-active {
+  color: var(--color-accent);
+  background-color: rgba(184, 132, 44, 0.12);
+}
+
+/* "Tubelight": barra dorada sobre el ítem activo con halo difuso
+   (los divs blurreados del original se aproximan con box-shadow) */
+.navbar__link.is-active::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32px;
+  height: 4px;
+  border-radius: 999px;
+  background-color: var(--color-accent);
+  box-shadow: 0 2px 12px 3px rgba(184, 134, 11, 0.45),
+              0 4px 24px 8px rgba(184, 134, 11, 0.22);
+}
+
+/* --- Acciones de la derecha (estilo Zester: teléfono + Booking) --- */
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Teléfono: oculto en móvil, visible en desktop */
+.navbar__phone {
+  display: none;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+  color: var(--color-cream);
+  transition: color var(--transition-fast);
+}
+.navbar__phone:hover,
+.navbar__phone:focus-visible {
+  color: var(--color-accent);
+}
+
+/* Botón "Reservar" de la navbar (equivalente a "Booking Now!") */
+.navbar__cta {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  color: var(--color-text-dark);
+  background-color: var(--color-accent);
+  padding: 9px 22px;
+  border-radius: 2px;
+  transition: all var(--transition-fast);
+  will-change: transform;
+}
+.navbar__cta:hover,
+.navbar__cta:focus-visible {
+  background-color: var(--color-warm);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-cta);
+}
+
+
+/* ============================================================
+   3. HERO
+   - Pantalla completa (100vh).
+   - Imagen de fondo (fallback a --color-primary si no existe).
+   - Overlay oscuro + contenido centrado.
+   - Animaciones fade-in-up disparadas por JS (clase .is-visible).
+   ============================================================ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh; /* mejor en móviles con barras dinámicas */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+
+  /* El fondo real es el video (.hero__video). Este color casi negro
+     solo actúa de fallback mientras el video carga. */
+  background-color: var(--color-text-dark);
+}
+
+/* Video de fondo del hero: cubre toda la sección, debajo del overlay.
+   Loop + muted definidos en el HTML; el background de .hero actúa
+   de fallback mientras el video carga. */
+.hero__video {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Overlay sobre el video: sombra que hace fade de 30% → 70%
+   en 5 segundos al cargar la página, y se queda en 70%. */
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-hero-overlay);
+  background-color: rgba(26, 15, 10, 0.70);
+  animation: hero-shade-fade 5s ease-in-out both;
+}
+
+@keyframes hero-shade-fade {
+  from { background-color: rgba(26, 15, 10, 0.30); }
+  to   { background-color: rgba(26, 15, 10, 0.70); }
+}
+
+/* Contenedor del contenido (por encima del overlay) */
+.hero__content {
+  position: relative;
+  z-index: var(--z-hero-content);
+  max-width: 800px;
+  padding-inline: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+/* Logo / marca dentro del hero */
+.hero__logo {
+  height: 64px;
+  width: auto;
+  margin-bottom: 0.5rem;
+}
+
+/* Eyebrow manuscrito (estilo Zester): script dorado sobre el título */
+.hero__eyebrow {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 5vw, 2.75rem);
+  line-height: 1;
+  color: var(--color-accent);
+}
+
+/* Título principal: serif en MAYÚSCULAS, grande, con letter-spacing.
+   clamp() escala fluido: ~36px (móvil) → ~72px (desktop). */
+.hero__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.25rem, 6.5vw, 4.5rem);
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-light);
+}
+
+/* Subtítulo (móvil 14px) */
+.hero__subtitle {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 14px;
+  letter-spacing: 0.15em;
+  color: var(--color-cream);
+  text-transform: uppercase;
+}
+
+/* Botón CTA principal */
+.hero__cta {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 14px 36px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  color: var(--color-text-dark);
+  background-color: var(--color-accent);
+  border-radius: 2px; /* estética colonial: casi recto */
+  transition: all var(--transition-fast);
+  will-change: transform;
+}
+
+.hero__cta:hover,
+.hero__cta:focus-visible {
+  background-color: var(--color-warm);
+  box-shadow: var(--shadow-cta);
+  transform: translateY(-2px);
+}
+
+/* -------- Animación fade-in-up (estado base + activo) --------
+   Disparada por JS al DOMContentLoaded añadiendo .is-visible
+   al contenedor .hero__content. Los delays escalonan los hijos. */
+.hero__eyebrow,
+.hero__title,
+.hero__subtitle,
+.hero__cta {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: var(--transition-reveal);
+}
+
+.hero__content.is-visible .hero__eyebrow {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0ms;
+}
+.hero__content.is-visible .hero__title {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 150ms;
+}
+.hero__content.is-visible .hero__subtitle {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 350ms;
+}
+.hero__content.is-visible .hero__cta {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 550ms;
+}
+
+/* -------- Indicador de scroll (chevron animado) -------- */
+.hero__scroll {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--z-hero-content);
+  color: var(--color-cream);
+  opacity: 0.7;
+  animation: hero-bounce 1.5s ease-in-out infinite;
+  transition: opacity var(--transition-fast);
+}
+
+/* Ocultar el indicador tras scrollear (clase añadida por JS) */
+.hero__scroll.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero__scroll svg {
+  width: 28px;
+  height: 28px;
+}
+
+/* Bounce vertical de 8px (CSS puro, sin JS) */
+@keyframes hero-bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%      { transform: translateX(-50%) translateY(8px); }
+}
+
+
+/* ============================================================
+   4. BOTÓN FLOTANTE DE WHATSAPP
+   - Fijo abajo-derecha, presente en toda la página.
+   - Tooltip a la izquierda en hover (solo desktop).
+   ============================================================ */
+.whatsapp-float {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: var(--z-whatsapp);
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: var(--color-whatsapp);
+  transition: all var(--transition-fast);
+  will-change: transform;
+}
+
+.whatsapp-float:hover,
+.whatsapp-float:focus-visible {
+  transform: scale(1.1);
+  box-shadow: var(--shadow-whatsapp);
+}
+
+.whatsapp-float__icon {
+  width: 32px;
+  height: 32px;
+  fill: #ffffff; /* blanco del ícono: parte del logo de marca WhatsApp */
+}
+
+/* Tooltip (oculto por defecto; se muestra en hover en desktop) */
+.whatsapp-float__tooltip {
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%) translateX(8px);
+  white-space: nowrap;
+  padding: 8px 14px;
+  border-radius: 2px;
+  background-color: var(--color-primary);
+  color: var(--color-cream);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-fast),
+              transform var(--transition-fast);
+}
+
+
+/* ============================================================
+   5. MEDIA QUERIES (mobile-first → escalado a desktop)
+   ============================================================ */
+
+/* -------- Tablet / desktop pequeño: ≥ 769px -------- */
+@media (min-width: 769px) {
+  /* Píldora tubelight: sube al centro de la navbar (sigue fija,
+     centrada entre marca y acciones) y muestra texto en vez de íconos */
+  .navbar__menu {
+    bottom: auto;
+    top: 14px;
+  }
+
+  .navbar__link {
+    padding: 9px 20px;
+  }
+
+  .navbar__link-icon {
+    display: none;
+  }
+
+  .navbar__link-text {
+    display: inline;
+  }
+
+  /* Mostrar el teléfono en desktop (oculto en móvil) */
+  .navbar__phone {
+    display: inline-block;
+  }
+
+  /* Tipografía hero a tamaño desktop */
+  .hero__title {
+    font-size: 64px;
+  }
+  .hero__subtitle {
+    font-size: 18px;
+  }
+
+  /* Tooltip de WhatsApp solo tiene sentido con cursor (desktop) */
+  .whatsapp-float:hover .whatsapp-float__tooltip {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+  }
+}
+
+@media (max-width: 768px) {
+  /* Subir el botón de WhatsApp para que no choque con la píldora
+     de navegación fija al fondo de la pantalla */
+  .whatsapp-float {
+    bottom: 88px;
+  }
+}
+
+
+/* ============================================================
+   6. ANCLAS / SCROLL — corrección permanente
+   La navbar es fixed (72px). Sin esto, al navegar por anclas
+   (#about, #menu, ...) la navbar tapa el inicio de la sección.
+   scroll-margin-top desplaza el punto de anclaje hacia abajo.
+   ============================================================ */
+.about,
+.menu {
+  scroll-margin-top: var(--navbar-height);
+}
+
+/* NOTA: Galería, Reservas y Contacto tienen ahora páginas propias
+   (galeria.html / reservas.html / contacto.html — estilos en pages.css). */
+
+
+/* ============================================================
+   ============  SESIÓN 2 — ABOUT + MENÚ  ============
+   ============================================================ */
+
+
+/* ============================================================
+   8. UTILIDAD DE ANIMACIÓN — fade-in-up (scroll reveal)
+   Disparada por IntersectionObserver en main.js (.visible).
+   Usa solo opacity/transform → 60fps. Compartida por ambas
+   secciones (about y menú).
+   ============================================================ */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 700ms ease, transform 700ms ease;
+}
+.fade-in-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* ============================================================
+   9. ABOUT (#about)
+   Dos columnas (texto / imagen). Mobile-first: 1 columna.
+   ============================================================ */
+#about {
+  background-color: var(--color-bg-about);
+  padding: 100px 0;
+}
+
+/* Grid: móvil = 1 columna (imagen debajo del texto) */
+.about__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  align-items: center;
+}
+
+/* --- Columna de texto (alineada a la izquierda) --- */
+.about__eyebrow {
+  display: block;
+  font-family: var(--font-script);
+  font-size: 2rem;
+  color: var(--color-warm);
+  margin-bottom: 8px;
+}
+
+/* Línea decorativa dorada (alineada a la izquierda) */
+.about__line {
+  display: block;
+  width: 60px;
+  height: 2px;
+  background: var(--color-warm);
+  margin: 0 0 20px 0;
+}
+
+.about__title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-text-light);
+  margin-bottom: 24px;
+}
+
+.about__paragraph {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--color-cream);
+  opacity: 0.85;
+  margin-bottom: 48px;
+}
+
+/* Tres bloques de íconos */
+.about__features {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.about__feature {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.about__feature-icon {
+  width: 28px;
+  height: 28px;
+  fill: var(--color-warm);
+  stroke: none;
+}
+
+.about__feature-title {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--color-cream);
+}
+
+.about__feature-sub {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.85rem;
+  color: var(--color-cream);
+  opacity: 0.75;
+}
+
+/* --- Columna de imagen --- */
+.about__image-wrapper {
+  width: 100%;
+  border-radius: var(--radius-img);
+  overflow: hidden;
+  min-height: 280px;     /* móvil */
+  margin-top: 48px;      /* separación del texto en móvil */
+}
+
+.about__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* IMAGEN_INTERIOR_PENDIENTE: respaldo mientras no exista interior.jpg */
+.about__image-fallback {
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+  background-color: var(--color-secondary);
+}
+
+/* -------- About: tablet (768–1024px) → 2 columnas 55/45 -------- */
+@media (min-width: 769px) {
+  .about__grid {
+    grid-template-columns: 55fr 45fr;
+    gap: 80px;
+  }
+  .about__image-wrapper {
+    height: 100%;
+    min-height: 480px;
+    margin-top: 0;       /* en 2 columnas no necesita separación superior */
+  }
+}
+
+/* -------- About: desktop (>1024px) → 2 columnas 50/50 -------- */
+@media (min-width: 1025px) {
+  .about__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+
+/* ============================================================
+   10. MENÚ (#menu)
+   Encabezado centrado + tabs + grids de cards.
+   ============================================================ */
+#menu {
+  background-color: var(--color-bg-menu);
+  padding: 100px 0;
+  border-top: 1px solid var(--border-gold-strong);
+}
+
+/* --- Encabezado centrado --- */
+.menu__header {
+  text-align: center;
+}
+
+.menu__eyebrow {
+  display: block;
+  font-family: var(--font-script);
+  font-size: 2rem;
+  color: var(--color-warm);
+}
+
+.menu__line {
+  width: 60px;
+  height: 2px;
+  background: var(--color-warm);
+  margin: 8px auto 20px;
+}
+
+.menu__title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--color-text-light);
+  margin-bottom: 48px;
+}
+
+/* --- Tabs --- */
+.menu__tabs {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  border-bottom: 1px solid var(--border-gold);
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+}
+
+.menu__tab {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 12px 28px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--color-cream);
+  opacity: 0.5;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: -1px;      /* solapa con el border del contenedor */
+}
+
+.menu__tab--active {
+  color: var(--color-warm);
+  opacity: 1;
+  border-bottom: 2px solid var(--color-warm);
+}
+
+.menu__tab:hover:not(.menu__tab--active) {
+  opacity: 0.8;
+  color: var(--color-cream);
+}
+
+/* --- Grid de cards (desktop = 4 columnas) --- */
+.menu__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+@media (max-width: 1024px) {
+  .menu__grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .menu__grid { grid-template-columns: 1fr; }
+}
+
+/* --- Card individual --- */
+.menu__card {
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--border-gold);
+  border-radius: 4px;
+  padding: 1.5rem;
+  /* opacity 0.7s: hace que el reveal (.fade-in-up) sí anime la
+     aparición; transform/border 0.3s para el hover. */
+  transition: border-color 0.3s ease, transform 0.3s ease, opacity 0.7s ease;
+}
+
+.menu__card:hover {
+  border-color: var(--border-gold-hover);
+  transform: translateY(-4px);
+}
+
+.menu__card__name {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--color-text-light);
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+
+.menu__card__divider {
+  width: 40px;
+  height: 1px;
+  background: var(--color-warm);
+  margin-bottom: 12px;
+}
+
+.menu__card__description {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--color-cream);
+  opacity: 0.75;
+}
+
+/* ── Collapsible variant card: descripción oculta, se revela al hover ── */
+.menu__card--collapsible .menu__card__description {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.4s ease, opacity 0.3s ease;
+}
+
+.menu__card--collapsible:hover .menu__card__description {
+  max-height: 360px;
+  opacity: 0.75;
+}
+
+.menu__card--collapsible::after {
+  content: "Ver opciones  ↓";
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  color: var(--color-warm);
+  opacity: 0.5;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  margin-top: 0.4rem;
+  max-height: 2rem;
+  overflow: hidden;
+  transition: opacity 0.15s ease, max-height 0.15s ease, margin-top 0.15s ease;
+}
+
+.menu__card--collapsible:hover::after {
+  opacity: 0;
+  max-height: 0;
+  margin-top: 0;
+}
+
+
+/* ============================================================
+   11. MENÚ — TARJETAS CON IMAGEN
+   Cards que tienen foto al tope. El modificador --with-img
+   elimina el padding base y usa __body para el contenido.
+   El hover hace zoom suave en la imagen (transform: scale).
+   ============================================================ */
+.menu__card--with-img {
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--radius-img); /* esquinas suaves en cards con foto */
+}
+
+.menu__card__img-wrap {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.menu__card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.menu__card--with-img:hover .menu__card__img {
+  transform: scale(1.06);
+}
+
+.menu__card__body {
+  padding: 1.5rem;
+}
+
+
+/* ============================================================
+   12. MENÚ — MENÚ DEL DÍA
+   Grid de 3 columnas (7 días). Cada card muestra el día y
+   los platillos como lista. Sin imágenes — tipografía pura.
+   ============================================================ */
+.menu__grid--diario {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 1024px) {
+  .menu__grid--diario {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .menu__grid--diario {
+    grid-template-columns: 1fr;
+  }
+}
+
+.menu__card__day-label {
+  color: var(--color-warm);
+  font-size: 1.3rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.menu__card__daylist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.menu__card__daylist li {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--color-cream);
+  opacity: 0.85;
+}
+
+.menu__card__daylist li em {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--color-warm);
+  margin-right: 4px;
+}
+
+
+/* ============================================================
+   13. SITE FOOTER (index) — dos columnas: info/links + mapa.
+   ============================================================ */
+.site-footer {
+  background-color: var(--color-bg-menu);
+  border-top: 1px solid var(--border-gold-strong);
+  padding: 80px 0 40px;
+}
+
+.site-footer__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+/* --- Columna izquierda: marca + datos + navegación --- */
+.site-footer__info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.site-footer__logo {
+  height: 96px;
+  width: auto;
+}
+
+.site-footer__tagline {
+  font-family: var(--font-script);
+  font-size: 1.6rem;
+  color: var(--color-accent);
+}
+
+.site-footer__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.site-footer__list li {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--color-cream);
+  opacity: 0.8;
+}
+
+.site-footer__list a {
+  color: var(--color-accent);
+  transition: color var(--transition-fast);
+}
+.site-footer__list a:hover { color: var(--color-warm); }
+
+.site-footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 6px;
+}
+
+.site-footer__nav a {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-cream);
+  opacity: 0.7;
+  transition: all var(--transition-fast);
+}
+.site-footer__nav a:hover {
+  color: var(--color-accent);
+  opacity: 1;
+}
+
+.site-footer__copy {
+  margin-top: 14px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-gold);
+  width: 100%;
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: var(--color-cream);
+  opacity: 0.5;
+}
+
+/* --- Columna derecha: mapa embebido en tema oscuro --- */
+.site-footer__map {
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-img);
+  overflow: hidden;
+}
+.site-footer__map iframe {
+  display: block;
+  width: 100%;
+  height: 380px;
+  border: 0;
+  filter: grayscale(0.4) sepia(0.25) brightness(0.85) contrast(1.05);
+}
+
+@media (min-width: 769px) {
+  .site-footer__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Aire extra bajo el footer para la píldora de navegación móvil */
+  .site-footer { padding-bottom: 110px; }
+}

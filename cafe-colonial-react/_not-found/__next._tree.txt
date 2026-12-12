@@ -1,0 +1,2 @@
+:HL["/cafe-colonial-react/_next/static/chunks/3f5vt0avw12n6.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"/_not-found","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}},"staleTime":300,"buildId":"kzL6PVOJPT6zuROoszy4a"}

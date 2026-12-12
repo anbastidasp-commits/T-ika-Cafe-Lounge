@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landing restaurante (demo)</title>
+<style>
+:root{--color-text-primary:#1f1b16;--color-text-secondary:#6b6259;--color-background-primary:#ffffff;--color-background-secondary:#f6f2ec;--color-border-tertiary:#e6dfd5;--border-radius-md:8px;--border-radius-lg:12px;--font-sans:system-ui,sans-serif}
+body{margin:0;background:var(--color-background-primary);color:var(--color-text-primary);font-family:var(--font-sans)}
+</style></head><body>
+
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: var(--font-sans); color: var(--color-text-primary); background: transparent; }
+  .site { max-width: 680px; width: 100%; }
+
+  /* HERO */
+  .hero {
+    background: #1a0a00;
+    color: #fff;
+    padding: 64px 32px 56px;
+    text-align: center;
+    border-radius: var(--border-radius-lg);
+    margin-bottom: 2px;
+  }
+  .hero .tag {
+    display: inline-block;
+    background: #c0440f;
+    color: #fde8da;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: 38px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+  .hero p {
+    font-size: 16px;
+    color: #d9b99b;
+    margin-bottom: 28px;
+    line-height: 1.6;
+  }
+  .btn-primary {
+    background: #c0440f;
+    color: #fff;
+    border: none;
+    padding: 12px 28px;
+    border-radius: var(--border-radius-md);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-right: 10px;
+  }
+  .btn-secondary {
+    background: transparent;
+    color: #d9b99b;
+    border: 1px solid #7a4a2a;
+    padding: 12px 28px;
+    border-radius: var(--border-radius-md);
+    font-size: 15px;
+    cursor: pointer;
+  }
+
+  /* NAV */
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 24px;
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    margin-bottom: 12px;
+  }
+  .nav-brand { font-size: 17px; font-weight: 500; }
+  .nav-links { display: flex; gap: 20px; }
+  .nav-links a { font-size: 14px; color: var(--color-text-secondary); text-decoration: none; }
+  .nav-cta {
+    background: #c0440f;
+    color: #fff;
+    border: none;
+    padding: 8px 18px;
+    border-radius: var(--border-radius-md);
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  /* SECTIONS */
+  .section { padding: 40px 32px; }
+  .section-label {
+    font-size: 12px;
+    color: #c0440f;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+  .section-title { font-size: 22px; font-weight: 500; margin-bottom: 8px; }
+  .section-sub { font-size: 15px; color: var(--color-text-secondary); line-height: 1.6; max-width: 480px; }
+
+  /* SOBRE */
+  .sobre {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    margin-bottom: 12px;
+  }
+  .sobre-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding: 40px 32px; }
+  .sobre-img {
+    background: #2a1200;
+    border-radius: var(--border-radius-md);
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #7a4a2a;
+    font-size: 48px;
+  }
+  .stats { display: flex; gap: 24px; margin-top: 20px; }
+  .stat { text-align: center; }
+  .stat-num { font-size: 22px; font-weight: 500; color: #c0440f; }
+  .stat-lbl { font-size: 12px; color: var(--color-text-secondary); }
+
+  /* MENU */
+  .menu-section {
+    background: var(--color-background-secondary);
+    border-radius: var(--border-radius-lg);
+    margin-bottom: 12px;
+  }
+  .menu-header { padding: 32px 32px 0; }
+  .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 20px 32px 32px; }
+  .dish-card {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+  }
+  .dish-img {
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+  }
+  .dish-img.warm { background: #2a1200; }
+  .dish-img.cool { background: #0d1f0d; }
+  .dish-body { padding: 12px; }
+  .dish-name { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+  .dish-desc { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 8px; line-height: 1.5; }
+  .dish-price { font-size: 15px; color: #c0440f; font-weight: 500; }
+  .dish-badge {
+    display: inline-block;
+    background: #fde8da;
+    color: #7a2a00;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-bottom: 6px;
+  }
+
+  /* GALERÍA */
+  .galeria {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    padding: 32px;
+    margin-bottom: 12px;
+  }
+  .galeria-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 20px; }
+  .galeria-item {
+    height: 80px;
+    border-radius: var(--border-radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+  }
+  .g1 { background: #2a1200; }
+  .g2 { background: #1a2a00; }
+  .g3 { background: #1a0a0a; }
+  .g4 { background: #001a1a; }
+
+  /* TESTIMONIOS */
+  .testimonios {
+    background: var(--color-background-secondary);
+    border-radius: var(--border-radius-lg);
+    padding: 32px;
+    margin-bottom: 12px;
+  }
+  .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+  .testi-card {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    padding: 16px;
+  }
+  .stars { color: #c0440f; font-size: 13px; margin-bottom: 8px; }
+  .testi-text { font-size: 13px; color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 12px; }
+  .testi-author { display: flex; align-items: center; gap: 8px; }
+  .avatar {
+    width: 32px; height: 32px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 500;
+    background: #fde8da; color: #7a2a00;
+  }
+  .author-name { font-size: 13px; font-weight: 500; }
+  .author-sub { font-size: 11px; color: var(--color-text-secondary); }
+
+  /* CONTACTO */
+  .contacto {
+    background: #1a0a00;
+    border-radius: var(--border-radius-lg);
+    padding: 40px 32px;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+  .contacto .section-label { color: #d9884d; }
+  .contacto .section-title { color: #fff; }
+  .contacto .section-sub { color: #d9b99b; }
+  .contacto-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 28px; }
+  .info-item { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+  .info-icon {
+    width: 36px; height: 36px; border-radius: var(--border-radius-md);
+    background: #3a1800; display: flex; align-items: center; justify-content: center;
+    color: #d9884d; font-size: 18px; flex-shrink: 0;
+  }
+  .info-label { font-size: 12px; color: #9a7a5a; margin-bottom: 2px; }
+  .info-val { font-size: 14px; color: #fff; }
+  .wsp-btn {
+    width: 100%;
+    background: #25d366;
+    color: #fff;
+    border: none;
+    padding: 13px;
+    border-radius: var(--border-radius-md);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .form-field { margin-bottom: 12px; }
+  .form-field label { font-size: 12px; color: #9a7a5a; display: block; margin-bottom: 6px; }
+  .form-field input, .form-field textarea {
+    width: 100%;
+    background: #2a1200;
+    border: 0.5px solid #5a3a1a;
+    border-radius: var(--border-radius-md);
+    padding: 10px 12px;
+    font-size: 14px;
+    color: #fff;
+    outline: none;
+  }
+  .form-field textarea { height: 80px; resize: none; }
+  .submit-btn {
+    width: 100%;
+    background: #c0440f;
+    color: #fff;
+    border: none;
+    padding: 12px;
+    border-radius: var(--border-radius-md);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 4px;
+  }
+
+  /* FOOTER */
+  .footer {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    padding: 20px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-brand { font-size: 15px; font-weight: 500; }
+  .footer-sub { font-size: 12px; color: var(--color-text-secondary); }
+  .footer-links { display: flex; gap: 16px; }
+  .footer-links a { font-size: 13px; color: var(--color-text-secondary); text-decoration: none; }
+</style>
+
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Prototipo de landing page para restaurante con secciones de hero, menú, galería, testimonios y contacto</h2>
+
+<div class="site">
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-brand">🍽 La Brasa Dorada</div>
+    <div class="nav-links">
+      <a href="#">Menú</a>
+      <a href="#">Nosotros</a>
+      <a href="#">Galería</a>
+      <a href="#">Contacto</a>
+    </div>
+    <button class="nav-cta">Reservar mesa</button>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="tag">Restaurante · Cocina peruana</div>
+    <h1>Sabores que<br>cuentan historias</h1>
+    <p>Tradición y fuego lento en cada plato.<br>Ven y descubre la mejor experiencia gastronómica de la ciudad.</p>
+    <button class="btn-primary">Ver menú</button>
+    <button class="btn-secondary">Reservar mesa</button>
+  </div>
+
+  <!-- SOBRE NOSOTROS -->
+  <div class="sobre">
+    <div class="sobre-grid">
+      <div>
+        <div class="section-label">Quiénes somos</div>
+        <div class="section-title">Una cocina con alma, desde 2005</div>
+        <p class="section-sub" style="margin-top:10px">Nacimos en el corazón de Huancayo con la misión de preservar la cocina tradicional peruana. Cada receta es herencia familiar, preparada con ingredientes frescos de productores locales.</p>
+        <div class="stats">
+          <div class="stat"><div class="stat-num">18+</div><div class="stat-lbl">Años de experiencia</div></div>
+          <div class="stat"><div class="stat-num">4.9</div><div class="stat-lbl">Calificación promedio</div></div>
+          <div class="stat"><div class="stat-num">200+</div><div class="stat-lbl">Clientes al día</div></div>
+        </div>
+      </div>
+      <div class="sobre-img">🔥</div>
+    </div>
+  </div>
+
+  <!-- MENÚ -->
+  <div class="menu-section">
+    <div class="menu-header">
+      <div class="section-label">Lo que ofrecemos</div>
+      <div class="section-title">Platos destacados</div>
+    </div>
+    <div class="menu-grid">
+      <div class="dish-card">
+        <div class="dish-img warm">🥩</div>
+        <div class="dish-body">
+          <div class="dish-badge">Más pedido</div>
+          <div class="dish-name">Lomo saltado</div>
+          <div class="dish-desc">Tiras de lomo fino, tomate, cebolla y papas fritas al wok.</div>
+          <div class="dish-price">S/ 28</div>
+        </div>
+      </div>
+      <div class="dish-card">
+        <div class="dish-img cool">🐟</div>
+        <div class="dish-body">
+          <div class="dish-name">Ceviche clásico</div>
+          <div class="dish-desc">Pescado fresco en leche de tigre con ají limo y choclo.</div>
+          <div class="dish-price">S/ 24</div>
+        </div>
+      </div>
+      <div class="dish-card">
+        <div class="dish-img warm">🍗</div>
+        <div class="dish-body">
+          <div class="dish-badge">Especial del día</div>
+          <div class="dish-name">Pollo a la brasa</div>
+          <div class="dish-desc">Pollo entero marinado 24h, cocción lenta a carbón.</div>
+          <div class="dish-price">S/ 45</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALERÍA -->
+  <div class="galeria">
+    <div class="section-label">Nuestro espacio</div>
+    <div class="section-title">Galería</div>
+    <div class="galeria-grid">
+      <div class="galeria-item g1">🍽</div>
+      <div class="galeria-item g2">🌿</div>
+      <div class="galeria-item g3">🔥</div>
+      <div class="galeria-item g4">🥂</div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIOS -->
+  <div class="testimonios">
+    <div class="section-label">Lo que dicen</div>
+    <div class="section-title">Nuestros clientes</div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <div class="testi-text">"El mejor lomo saltado que he probado en mi vida. El ambiente es cálido y el servicio impecable."</div>
+        <div class="testi-author">
+          <div class="avatar">MR</div>
+          <div><div class="author-name">María R.</div><div class="author-sub">Cliente frecuente</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <div class="testi-text">"Vine con mi familia y quedamos encantados. Porciones generosas y precios muy justos."</div>
+        <div class="testi-author">
+          <div class="avatar">JC</div>
+          <div><div class="author-name">Juan C.</div><div class="author-sub">Visita familiar</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <div class="testi-text">"Reservé para un evento de empresa y fue todo perfecto. Lo recomiendo sin dudar."</div>
+        <div class="testi-author">
+          <div class="avatar">LP</div>
+          <div><div class="author-name">Luis P.</div><div class="author-sub">Evento corporativo</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACTO -->
+  <div class="contacto">
+    <div class="section-label">Encuéntranos</div>
+    <div class="section-title">Reserva o contáctanos</div>
+    <div class="section-sub">Estamos listos para atenderte. Escríbenos por WhatsApp o completa el formulario.</div>
+    <div class="contacto-grid">
+      <div>
+        <div class="info-item">
+          <div class="info-icon"><i class="ti ti-map-pin" aria-hidden="true"></i></div>
+          <div><div class="info-label">Dirección</div><div class="info-val">Av. Giráldez 320, Huancayo</div></div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon"><i class="ti ti-clock" aria-hidden="true"></i></div>
+          <div><div class="info-label">Horario</div><div class="info-val">Lun–Dom · 12:00 pm – 10:00 pm</div></div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon"><i class="ti ti-phone" aria-hidden="true"></i></div>
+          <div><div class="info-label">Teléfono</div><div class="info-val">+51 964 000 000</div></div>
+        </div>
+        <button class="wsp-btn">
+          <i class="ti ti-brand-whatsapp" aria-hidden="true"></i>
+          Escribir por WhatsApp
+        </button>
+      </div>
+      <div>
+        <div class="form-field">
+          <label>Tu nombre</label>
+          <input type="text" placeholder="Ej. Carlos Quispe">
+        </div>
+        <div class="form-field">
+          <label>Correo electrónico</label>
+          <input type="email" placeholder="correo@ejemplo.com">
+        </div>
+        <div class="form-field">
+          <label>Mensaje o solicitud de reserva</label>
+          <textarea placeholder="Ej. Quiero reservar para 4 personas el sábado a las 7pm..."></textarea>
+        </div>
+        <button class="submit-btn">Enviar mensaje</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div>
+      <div class="footer-brand">🍽 La Brasa Dorada</div>
+      <div class="footer-sub">© 2026 · Huancayo, Perú</div>
+    </div>
+    <div class="footer-links">
+      <a href="#">Menú</a>
+      <a href="#">Nosotros</a>
+      <a href="#">Privacidad</a>
+    </div>
+  </div>
+
+</div>
+
+</body></html>

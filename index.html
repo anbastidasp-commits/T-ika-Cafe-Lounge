@@ -52,7 +52,7 @@ footer{max-width:1240px;margin:0 auto;padding:10px 20px 40px;color:var(--muted);
 <body>
 <header>
   <h1>Historial de webs — Restaurantes, cafeterías y pizzerías</h1>
-  <p>13 sitios exportados como HTML estático. Cada tarjeta resume qué falta antes de desplegar y dónde editar cuando el cliente pida cambios. Revisión: 2 dic 2026.</p>
+  <p>18 sitios exportados como HTML estático. Cada tarjeta resume qué falta antes de desplegar y dónde editar cuando el cliente pida cambios. Última revisión: 16 dic 2026.</p>
 </header>
 
 <div class="bar">
@@ -79,16 +79,75 @@ footer{max-width:1240px;margin:0 auto;padding:10px 20px 40px;color:var(--muted);
 const S = {ok:"Casi listo", warn:"Faltan datos", bad:"Borrador"};
 const sites = [
 {
+  slug:"bicho-coffee", name:"Bicho Specialty Coffee", type:"Café de especialidad", city:"Huancayo (P.º La Breña, 2.º piso)",
+  status:"warn", stack:["Next.js 16","GSAP","Lenis"], pages:["Inicio"],
+  src:"E:\\CLAUDE\\bicho-coffee",
+  thumb:true,
+  contact:"Reales (Google Maps/IG): +51 999 925 682, P.º La Breña 162 2.º piso, @bichospecialtycoffee. Email hola@bichocoffee.pe es DEMO.",
+  todo:[
+    "Email DEMO (content.ts:12): poner el real o quitarlo",
+    "Precios del menú son DEMO (rango S/ 20-40): pedir carta y precios reales (content.ts:43)",
+    "Notas de la Bitácora son DEMO inspiradas en Instagram (content.ts:164): reemplazar o quitar",
+    "El hero muestra \"#27 Sudamérica · #8 Perú\" y calificación 4,4 con 35 reseñas: confirmar con el cliente que son vigentes antes de publicarlos",
+    "Pedir horario (no aparece) y fotos propias; limpiar carpeta ref/ y dev.log; sin metadataBase"
+  ],
+  edit:["src/lib/content.ts (marca, carta, reseñas, bitácora)","src/components/ (Hero, Offers, Store, Journal…)","public/img/"]
+},
+{
+  slug:"la-petite-bonvella", name:"La Petite Bakery — Bonvella", type:"Pastelería artesanal", city:"Huancayo",
+  status:"ok", stack:["Next.js 16","GSAP","Lenis"], pages:["Inicio"],
+  src:"E:\\CLAUDE\\la-petite-bonvella",
+  thumb:true,
+  contact:"Datos tomados de lapetitebakery.pe: +51 948 137 982, Jr. Moquegua 278, L-S 10:00-21:00, IG/FB/TikTok.",
+  todo:[
+    "Confirmar con el cliente que teléfono, dirección y horario siguen vigentes",
+    "Sin README ni metadataBase; revisar que la imagen Open Graph exista",
+    "Optimizar fotos: ~12 MB en public/img (cat-navidad.png pesa 1,3 MB)",
+    "Probar el botón flotante de WhatsApp y el preloader en móvil"
+  ],
+  edit:["src/lib/content.ts (datos, textos, enlaces)","src/components/","public/img/ y public/video/"]
+},
+{
+  slug:"cafe-colonial-palazzo", name:"Café Colonial — Palazzo", type:"Café · restaurante · bar", city:"Huancayo",
+  status:"warn", stack:["Next.js 16","GSAP","Lenis"], pages:["Inicio"],
+  src:"E:\\CLAUDE\\cafe-colonial-palazzo",
+  thumb:true,
+  contact:"Datos de cafecolonial.pe y Google Maps: +51 901 444 336, Jr. Puno 482, 8:00-1:00 a.m.",
+  todo:[
+    "Instagram y Facebook apuntan a la portada (instagram.com / facebook.com): poner los perfiles reales (content.ts:18-19)",
+    "Confirmar que Jr. Puno 482 coincide con la dirección \"por confirmar\" de las versiones v1-v3",
+    "Optimizar fotos y videos: ~13 MB en public/",
+    "Sin README ni metadataBase; revisar imagen Open Graph"
+  ],
+  edit:["src/lib/content.ts (datos, carta, textos)","src/components/Carta.tsx y Booking.tsx","public/img/, public/video/"]
+},
+{
+  slug:"boba-cat", name:"Boba Cat", type:"Tienda de bubble tea (boba)", city:"Lima (Miraflores)",
+  status:"warn", stack:["Next.js 16","GSAP","Three.js"], pages:["Inicio (vaso 3D)"],
+  src:"E:\\CLAUDE\\boba-cat",
+  thumb:true,
+  contact:"DEMO: WhatsApp 51987654321, Calle Berlín 450, IG/TikTok @bobacat.pe, hola@bobacat.pe (el propio código lo marca para reemplazar).",
+  todo:[
+    "Reemplazar todos los datos DEMO: WhatsApp, dirección, IG, TikTok, email y horarios (content.ts:3-20)",
+    "Cuidar el rendimiento: el vaso 3D (Three.js) pesa; probar en móviles de gama baja",
+    "README por defecto y carpeta .dev.log / shot.mjs que sobran",
+    "Sin metadataBase ni imagen Open Graph; el arte es SVG/CSS (public/ vacío)"
+  ],
+  edit:["src/lib/content.ts (todo el contenido y datos)","src/components/CupScene.tsx (vaso 3D)","src/lib/store.ts"]
+},
+{
   slug:"tika-lounge", name:"T'ika Café Lounge", type:"Café lounge · coctelería", city:"Huancayo (Parque Túpac Amaru)",
   status:"warn", stack:["HTML/CSS/JS","GSAP","Lenis"], pages:["Inicio"],
-  src:"E:\CLAUDE\tika-lounge",
+  src:"E:\\CLAUDE\\tika-lounge",
+  thumb:true,
   contact:"Tel/WhatsApp 999 997 950, Av. República del Uruguay 777, tikacafelounge@gmail.com, IG/FB reales. Horario 11:00-00:00 (Google).",
   todo:[
     "Carta y precios son referenciales: pedir carta real (js/main.js, objeto CARTA)",
     "Fotos de banco (Unsplash): reemplazar por fotos reales del local",
     "Confirmar días de música en vivo y si sirven desayunos antes de las 11:00",
     "Cócteles/precios de la sección La barra y calculadora (S/ 40-60 por persona)",
-    "Sin imagen OG propia; logo recreado en SVG (pedir logo vectorial)"
+    "Sin imagen OG propia; logo recreado en SVG (pedir logo vectorial)",
+    "JSON-LD trae aggregateRating 4.5 con 46 reseñas que no aparecen en la web: verificar en Google o quitarlo (riesgo de sanción)"
   ],
   edit:["index.html (textos y secciones)","js/main.js (carta, horarios, WhatsApp)","css/styles.css (estilos)"]
 },
@@ -123,16 +182,15 @@ const sites = [
 },
 {
   slug:"fontana-lounge", name:"Fontana Lounge Bar & Grill", type:"Restaurante · bar · parrilla", city:"Huancayo (El Tambo)",
-  status:"ok", stack:["Next.js 16","GSAP","Motion"], pages:["Inicio","/carta"],
-  src:"E:\\CLAUDE\\fontana-lounge",
+  status:"ok", stack:["Next.js 16","GSAP","Lenis"], pages:["Inicio"],
+  src:"E:\\CLAUDE\\fontana-noir",
   contact:"+51 944 449 960, loungebar@fontana.pe, Jr. Circuito Los Héroes 526 (investigado jun 2026).",
   todo:[
-    "Carta representativa: pedir carta real y precios (content.ts:7)",
-    "Enlaces legales con href=\"#\" (content.ts:1074-1075)",
-    "Fotos Unsplash → fotos propias del local",
-    "Favicon por defecto, sin imagen OG"
+    "Diseño Noir (ref. brass.pe + La Brisa). Repo: github.com/anbastidasp-commits/Demo-Fontana-Noir",
+    "Fotos CC0/Unsplash de demo (algunas ~1024 px) → fotos propias del local",
+    "Fotos de la carta son referenciales"
   ],
-  edit:["src/lib/content.ts (~1080 líneas; carta y horarios desde l.1038)"]
+  edit:["src/lib/content.ts","public/img/ (fotos y logo)"]
 },
 {
   slug:"estado-fit", name:"Estado Fit", type:"Cafetería fitness / postres proteicos", city:"Lima",

@@ -1,0 +1,13 @@
+:HL["/la-petite-bonvella/_next/static/chunks/2gny9b0jhuujo.css","style"]
+:HL["/la-petite-bonvella/_next/static/media/7ebf22b5a21034f8-s.p.3j3877k49yy0l.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/la-petite-bonvella/_next/static/media/db3f01ae0719bbb0-s.p.2c0pkezzij_il.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/la-petite-bonvella/_next/static/media/e41d5df559864f9e-s.p.1g73gv09-xcb6.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/la-petite-bonvella/_next/static/media/f06bf9da926bae75-s.p.2874ccu1_u7jf.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/la-petite-bonvella/img/p-chocolate.jpg","image"]
+:HL["/la-petite-bonvella/img/cat-cumple.jpg","image"]
+:HL["/la-petite-bonvella/img/cat-personalizadas.jpg","image"]
+:HL["/la-petite-bonvella/img/cat-navidad.png","image"]
+:HL["/la-petite-bonvella/img/nosotros-mary.jpg","image"]
+:HL["/la-petite-bonvella/img/c-vainilla-fresas.jpg","image"]
+:HL["/la-petite-bonvella/img/c-alfajor.jpg","image"]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}},"staleTime":300,"buildId":"kZVP_cbCsgSukYbGz0642"}

@@ -31,13 +31,17 @@ const SRC = dirname(HIST); // E:\CLAUDE
 const NEXT_SITES = [
   ["coqui-cafe", "coqui-cafe"],
   ["don-pietro-pizzeria", "don-pietro-pizzeria"],
-  ["fontana-lounge", "fontana-lounge"],
+  ["fontana-lounge", "fontana-noir"], // diseño "Noir" (reemplaza al anterior, dic 2026)
   ["estado-fit", "estado-fit"],
   ["ildaura", "Ildaura"],
   ["khunan", "khunan"],
   ["la-petite", "la-petite"],
   ["leodric", "leodric"],
   ["cafe-colonial-react", "cafe-colonial-react"],
+  ["boba-cat", "boba-cat"],
+  ["cafe-colonial-palazzo", "cafe-colonial-palazzo"],
+  ["la-petite-bonvella", "la-petite-bonvella"],
+  ["bicho-coffee", "bicho-coffee"],
 ];
 const STATIC_SITES = [
   ["cafe-colonial-v1", "cafe-colonial"],

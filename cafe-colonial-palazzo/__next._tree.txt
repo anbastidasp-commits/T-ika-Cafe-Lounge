@@ -1,0 +1,12 @@
+:HL["/cafe-colonial-palazzo/_next/static/chunks/3qiafxk4bo45g.css","style"]
+:HL["/cafe-colonial-palazzo/_next/static/media/2a65768255d6b625-s.p.3u4lli0-axodc.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/cafe-colonial-palazzo/_next/static/media/345c85a432359eed-s.p.0zem_9y19rte6.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/cafe-colonial-palazzo/_next/static/media/70e3db2de7f94926-s.p.39pl-v7c3qrze.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/cafe-colonial-palazzo/_next/static/media/8e451580e5e95631-s.p.27vw08z6_vw0m.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/cafe-colonial-palazzo/_next/static/media/f30fd2e485acf1bc-s.p.35belnv3c2-b-.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/cafe-colonial-palazzo/_next/static/media/f48d461c03e0a8ec-s.p.3rqg0w444aekk.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/cafe-colonial-palazzo/img/plates/mocca.jpg","image"]
+:HL["/cafe-colonial-palazzo/img/salon-alto.jpg","image"]
+:HL["/cafe-colonial-palazzo/img/logo-cream.png","image"]
+:HL["/cafe-colonial-palazzo/img/logo-word.png","image"]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}},"staleTime":300,"buildId":"iT80wbMNoPJxLx-DQes3S"}

@@ -42,6 +42,7 @@ const NEXT_SITES = [
   ["cafe-colonial-palazzo", "cafe-colonial-palazzo"],
   ["la-petite-bonvella", "la-petite-bonvella"],
   ["bicho-coffee", "bicho-coffee"],
+  ["detras-de-la-catedral", "detras-de-la-catedral"],
 ];
 const STATIC_SITES = [
   ["cafe-colonial-v1", "cafe-colonial"],

@@ -1,0 +1,7 @@
+:HL["/detras-de-la-catedral/_next/static/chunks/2xv_0znz1r-ki.css","style"]
+:HL["/detras-de-la-catedral/_next/static/media/3bfa6fcb10bd1dcd-s.p.0r-aug8-zqa75.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/detras-de-la-catedral/_next/static/media/6908b3b9768c3f89-s.p.0fyhpb-3fjn1j.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/detras-de-la-catedral/_next/static/media/7178b3e590c64307-s.p.21jp631_3pja2.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/detras-de-la-catedral/_next/static/media/782b17c8b84f2bfd-s.p.23frwu4hv9v7a.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/detras-de-la-catedral/_next/static/media/caa3a2e1cccd8315-s.p.0wgildi0cnwt9.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}},"staleTime":300,"buildId":"lcBGsVSRNgpINz2RuZahm"}

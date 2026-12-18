@@ -52,7 +52,7 @@ footer{max-width:1240px;margin:0 auto;padding:10px 20px 40px;color:var(--muted);
 <body>
 <header>
   <h1>Historial de webs — Restaurantes, cafeterías y pizzerías</h1>
-  <p>18 sitios exportados como HTML estático. Cada tarjeta resume qué falta antes de desplegar y dónde editar cuando el cliente pida cambios. Última revisión: 16 dic 2026.</p>
+  <p>19 sitios exportados como HTML estático. Cada tarjeta resume qué falta antes de desplegar y dónde editar cuando el cliente pida cambios. Última revisión: 18 dic 2026.</p>
 </header>
 
 <div class="bar">
@@ -78,6 +78,20 @@ footer{max-width:1240px;margin:0 auto;padding:10px 20px 40px;color:var(--muted);
 <script>
 const S = {ok:"Casi listo", warn:"Faltan datos", bad:"Borrador"};
 const sites = [
+{
+  slug:"detras-de-la-catedral", name:"Detrás de la Catedral", type:"Restaurante turístico · cocina huanca y criolla", city:"Huancayo (Jr. Ancash 335)",
+  status:"ok", stack:["Next.js 16","GSAP","Lenis"], pages:["Inicio"],
+  src:"E:\\CLAUDE\\detras-de-la-catedral",
+  thumb:true,
+  contact:"Reales (Google Maps/Facebook): WhatsApp 964 100 344, Jr. Ancash 335, L-V 12:00-22:00 · S-D 12:00-17:00, IG/FB @detrasdelacatedral.",
+  todo:[
+    "Fotos y videos son de usuarios de Google Maps: reemplazar por material propio o autorizado del local antes de publicar",
+    "Confirmar horario de miércoles y jueves (Maps solo mostró vie-mar) y precio del espresso/americano (S/ 7 asumido)",
+    "Carta transcrita de fotos de Maps (oct 2026): validar precios vigentes con el cliente",
+    "Las 2 \"Historias\" enlazan a Instagram/Facebook, no a artículos reales"
+  ],
+  edit:["src/lib/content.ts (datos, carta, textos)","src/components/ (Hero, Intro, Carta, Visit…)","public/img/ y public/video/"]
+},
 {
   slug:"bicho-coffee", name:"Bicho Specialty Coffee", type:"Café de especialidad", city:"Huancayo (P.º La Breña, 2.º piso)",
   status:"warn", stack:["Next.js 16","GSAP","Lenis"], pages:["Inicio"],

@@ -6,4 +6,4 @@
 :HL["/lume/_next/static/media/ec6b5b74cff4b0c1-s.p.2hcl1-0_mkckx.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/lume/img/p49.webp","image"]
 :HL["/lume/img/cut-sphere.webp","image"]
-0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}},"staleTime":300,"buildId":"-_15WXQAuvHrveuJeXVoh"}
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}},"staleTime":300,"buildId":"unPAjvY-tqnAIn2K6Y_VX"}

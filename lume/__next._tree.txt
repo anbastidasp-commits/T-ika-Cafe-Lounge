@@ -1,0 +1,9 @@
+:HL["/lume/_next/static/chunks/1pog53ty0wr85.css","style"]
+:HL["/lume/_next/static/media/234d9015b631dab9-s.p.33gca1im1ku45.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/lume/_next/static/media/5edfed1a0b153978-s.p.3w7ylegi4x5rg.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/lume/_next/static/media/c88e89b5552bf96c-s.p.15c5kk-3im2ev.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/lume/_next/static/media/e73eba209cce6f00-s.p.3ban1072i5dvc.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/lume/_next/static/media/ec6b5b74cff4b0c1-s.p.2hcl1-0_mkckx.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/lume/img/p49.webp","image"]
+:HL["/lume/img/cut-sphere.webp","image"]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}},"staleTime":300,"buildId":"-_15WXQAuvHrveuJeXVoh"}

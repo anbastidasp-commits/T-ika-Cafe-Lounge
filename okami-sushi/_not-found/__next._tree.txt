@@ -1,0 +1,4 @@
+:HL["/okami-sushi/_next/static/chunks/3w9m1_k7z08zy.css","style"]
+:HL["/okami-sushi/_next/static/chunks/1ytb6nkpyofx3.css","style"]
+:HL["/okami-sushi/_next/static/chunks/16ohhmsbjb0qy.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"/_not-found","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}},"staleTime":300,"buildId":"MZHlqgLeq-GVllpZUXSkm"}

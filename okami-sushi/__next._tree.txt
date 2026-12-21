@@ -1,0 +1,13 @@
+:HL["/okami-sushi/_next/static/chunks/3w9m1_k7z08zy.css","style"]
+:HL["/okami-sushi/_next/static/chunks/1ytb6nkpyofx3.css","style"]
+:HL["/okami-sushi/_next/static/chunks/16ohhmsbjb0qy.css","style"]
+:HL["/okami-sushi/_next/static/media/234d9015b631dab9-s.p.33gca1im1ku45.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/okami-sushi/_next/static/media/7ebf22b5a21034f8-s.p.3j3877k49yy0l.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/okami-sushi/_next/static/media/c88e89b5552bf96c-s.p.15c5kk-3im2ev.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/okami-sushi/_next/static/media/ccf27e5a7366fb23-s.p.1icgra-w5i50b.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/okami-sushi/_next/static/media/e41d5df559864f9e-s.p.1g73gv09-xcb6.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/okami-sushi/_next/static/media/fc0a7394b875fa43-s.p.2ytmazkdrg7t9.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/okami-sushi/img/big/hero-barco.webp","image",{"fetchPriority":"high"}]
+:HL["/okami-sushi/img/big/band-lomo.webp","image"]
+:HL["/okami-sushi/img/logo.png","image"]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}},"staleTime":300,"buildId":"MZHlqgLeq-GVllpZUXSkm"}

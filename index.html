@@ -79,6 +79,33 @@ footer{max-width:1240px;margin:0 auto;padding:10px 20px 40px;color:var(--muted);
 const S = {ok:"Casi listo", warn:"Faltan datos", bad:"Borrador"};
 const sites = [
 {
+  slug:"lume", name:"LUME Restaurant Gourmet", type:"Restaurante gourmet · comida del mundo", city:"Huancayo (Prolongación Centenario 514)",
+  status:"ok", stack:["Next.js 16","GSAP","Lenis"], pages:["Inicio","Carta (overlay)"],
+  src:"E:\\CLAUDE\\lume",
+  thumb:true,
+  contact:"Reales (Google Maps/Facebook): WhatsApp 920 389 787, lumegourmet@gmail.com, Google 4,6 (66 reseñas). Sin Instagram encontrado. Réplica del template Framer Holier.",
+  todo:[
+    "Fotos son de usuarios de Google Maps: reemplazar por material propio o autorizado antes de publicar",
+    "Confirmar horario (Facebook 2023: 5:30-11:30 pm; Maps: cierra 11 pm) — la web dice \"desde las 5:30 pm\"",
+    "Carta transcrita de las fotos del menú en Maps: validar precios vigentes (S/) con el cliente",
+    "Se usa wordmark script por fidelidad a Holier, no el logo real apilado LU/ME"
+  ],
+  edit:["src/lib/content.ts (datos, carta, textos)","src/components/ (Hero, Experience, About, Rolled, Reserve, Carta)","public/img/ y public/video/hero.mp4"]
+},
+{
+  slug:"okami-sushi", name:"Okami Sushi & Bar", type:"Restaurante nikkei · sushi y parrilla", city:"Huancayo · Lima · Jauja",
+  status:"ok", stack:["Next.js 16","GSAP","Lenis"], pages:["Inicio","Carta interactiva"],
+  src:"E:\\CLAUDE\\okami-sushi",
+  thumb:true,
+  contact:"Reales (okamisushibar.com): Huancayo Pje. San Antonio 179 · 969 769 516 · 12:30-23:00; Lima 946 059 655; Jauja 918 396 696; IG okami_sushi_bar, FB okamisushibar, TikTok @okamihuancayo. Google 4,6 (186).",
+  todo:[
+    "Fotos de producto tomadas de okamisushibar.com: pedir autorización a la marca antes de publicar como web propia",
+    "Reseñas NO inventadas: se muestran como temas frecuentes + rating real de Google",
+    "Carta generada por scraping (scripts/scrape.mjs → genmenu.mjs): revalidar precios vigentes"
+  ],
+  edit:["src/lib/content.ts (copy)","src/lib/menu.ts (carta, generada)","src/components/MotionProvider.tsx (animaciones)"]
+},
+{
   slug:"detras-de-la-catedral", name:"Detrás de la Catedral", type:"Restaurante turístico · cocina huanca y criolla", city:"Huancayo (Jr. Ancash 335)",
   status:"ok", stack:["Next.js 16","GSAP","Lenis"], pages:["Inicio"],
   src:"E:\\CLAUDE\\detras-de-la-catedral",

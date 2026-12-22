@@ -45,6 +45,7 @@ const NEXT_SITES = [
   ["detras-de-la-catedral", "detras-de-la-catedral"],
   ["okami-sushi", "okami-sushi"],
   ["lume", "lume"],
+  ["cafe-paris", "cafe-paris"],
 ];
 const STATIC_SITES = [
   ["cafe-colonial-v1", "cafe-colonial"],

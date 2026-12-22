@@ -79,6 +79,21 @@ footer{max-width:1240px;margin:0 auto;padding:10px 20px 40px;color:var(--muted);
 const S = {ok:"Casi listo", warn:"Faltan datos", bad:"Borrador"};
 const sites = [
 {
+  slug:"cafe-paris", name:"Café Paris", type:"Café y restobar · tortas, menú del día y coctelería", city:"Huancayo (Jr. Puno 254)",
+  status:"ok", stack:["Next.js 16","GSAP","Lenis"], pages:["Inicio","Carta (pestañas)","Reserva → WhatsApp"],
+  src:"E:\CLAUDE\cafe-paris",
+  thumb:true,
+  contact:"Reales (Google Maps): Jr. Puno 254, WhatsApp/tel. 973 631 116, Lun–Sáb 12:00–23:45, Dom 16:00–23:00, Google 4,0 (1 483 reseñas). Sin web, Instagram ni Facebook oficiales encontrados. Réplica del template Framer Nagi.",
+  todo:[
+    "Fotos son de usuarios de Google Maps (calidad de celular): reemplazar por material propio o autorizado antes de publicar",
+    "Carta transcrita de las fotos del menú en Maps: validar precios vigentes (S/) y el menú del día; la sección Antojos no tiene precios",
+    "Sin redes oficiales halladas: pedir Instagram/Facebook para el footer",
+    "La cita de la sección 03 es un lema editorial de la casa, no una frase del dueño: confirmar con el cliente",
+    "Logo real (script \"Paris café\" con taza) no usado: se usa un sello tipográfico por fidelidad a Nagi"
+  ],
+  edit:["src/lib/content.ts (datos, carta, textos)","src/components/ (Hero, Casa, Menu, Quote, Sit, Reserve)","public/img/"]
+},
+{
   slug:"lume", name:"LUME Restaurant Gourmet", type:"Restaurante gourmet · comida del mundo", city:"Huancayo (Prolongación Centenario 514)",
   status:"ok", stack:["Next.js 16","GSAP","Lenis"], pages:["Inicio","Carta (overlay)"],
   src:"E:\\CLAUDE\\lume",

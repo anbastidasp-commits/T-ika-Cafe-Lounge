@@ -52,7 +52,7 @@ footer{max-width:1240px;margin:0 auto;padding:10px 20px 40px;color:var(--muted);
 <body>
 <header>
   <h1>Historial de webs — Restaurantes, cafeterías y pizzerías</h1>
-  <p>19 sitios exportados como HTML estático. Cada tarjeta resume qué falta antes de desplegar y dónde editar cuando el cliente pida cambios. Última revisión: 18 dic 2026.</p>
+  <p>20 sitios exportados como HTML estático. Cada tarjeta resume qué falta antes de desplegar y dónde editar cuando el cliente pida cambios. Última revisión: 18 dic 2026.</p>
 </header>
 
 <div class="bar">
@@ -78,6 +78,13 @@ footer{max-width:1240px;margin:0 auto;padding:10px 20px 40px;color:var(--muted);
 <script>
 const S = {ok:"Casi listo", warn:"Faltan datos", bad:"Borrador"};
 const sites = [
+{
+  slug:"confia-salud", name:"Clínica ConfíaSalud", type:"Clínica (fuera del rubro gastronómico)", city:"Huancayo (El Tambo)",
+  status:"warn", stack:["HTML","CSS","JS"], pages:["Inicio"], src:"E:\CLAUDE\confia-salud", thumb:true,
+  contact:"Datos y fotos de confiasalud.pe. Precios, testimonios y horario de consulta externa son de ejemplo.",
+  todo:["Validar precios, horarios y testimonios","Pedir autorización de fotos y nombres de médicos"],
+  edit:["app.js (datos)","index.html","styles.css"]
+},
 {
   slug:"cafe-paris", name:"Café Paris", type:"Café y restobar · tortas, menú del día y coctelería", city:"Huancayo (Jr. Puno 254)",
   status:"ok", stack:["Next.js 16","GSAP","Lenis"], pages:["Inicio","Carta (pestañas)","Reserva → WhatsApp"],

@@ -1,0 +1,1 @@
+{ "redirects": [{ "source": "/confia-salud", "has": [{ "type": "host", "value": "tikacafelounge.vercel.app" }], "destination": "/confia-salud/", "permanent": false }] }
